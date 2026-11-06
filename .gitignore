@@ -1,0 +1,14 @@
+sandbox/*
+!sandbox/.gitkeep
+
+src/*
+!src/.gitkeep
+
+/tmpl/tex/build
+!/tmpl/tex/build/.gitkeep
+
+util/obsidian-parser/log/
+
+venv/
+
+

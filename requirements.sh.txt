@@ -1,0 +1,10 @@
+biber
+f3d
+jupyter-notebook
+openscad
+python-virtualenv
+sagemath
+texlive
+texlive-lang 
+typst
+

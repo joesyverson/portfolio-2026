@@ -1,0 +1,24 @@
+SHELL := /bin/bash
+.PHONY: help
+
+X=test
+T=
+
+compile-typst:
+	./Make.sh _compile_typst "$(T)"
+
+compile-tex:
+	./Make.sh _compile_tex "$(T)"
+
+default:
+	echo $(X)
+
+help:
+	@echo "Commands"
+	@echo "  compile-typst T=path/to/doc Make PDF of Typst markdown"
+	@echo "  help                        Print this menu"
+	@echo "  install-deps                Install dependencies"
+
+install-deps:
+	./Make.sh _install_deps
+
