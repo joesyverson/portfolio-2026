@@ -9,6 +9,10 @@ Linux Arch-based distributions only for now.
 1. `pacman -S make`
 2. make `install-deps`
 
+## Ado
+
+- Compile SCAD from command line.
+
 ## Development Plan
 
 1.
