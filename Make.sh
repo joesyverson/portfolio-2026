@@ -5,12 +5,13 @@ _DATE=$(date '+%Y-%m-%d-%H-%S')
 
 _compile_typst () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)
-	typst compile -f pdf "$1" dst/pdf/typ/${_BASENAME}.pdf
+	typst compile -f pdf "$1" tmpl/typ/dst/${_BASENAME}.pdf
 }
 
 _compile_tex () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)
-	latexmk -pdf -auxdir=tmpl/tex/build/  -output-directory=dst/pdf/tex/ "$1" 
+	latexmk -pdf -auxdir=tmpl/tex/build/  -output-directory=tmpl/tex/dst/ "$1" 
+	
 }
 
 _install_deps () {

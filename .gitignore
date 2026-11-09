@@ -25,6 +25,10 @@ src/proposals/*
 src/vectors/*
 !src/vectors/.gitkeep
 
+/tmpl/typ/dst/*
+!/tmpl/typ/dst/.gitkeep
+/tmpl/tex/dst/*
+!/tmpl/tex/dst/.gitkeep
 /tmpl/tex/build
 !/tmpl/tex/build/.gitkeep
 
