@@ -1,10 +1,9 @@
 biber
 f3d
+inkscape
 jupyter-notebook
 openscad
 python-virtualenv
 sagemath
 texlive
-texlive-lang 
 typst
-

@@ -4,8 +4,26 @@ log/*
 sandbox/*
 !sandbox/.gitkeep
 
-src/*
-!src/.gitkeep
+src/cad/*
+!src/cad/.gitkeep
+
+src/cam/*
+!src/cam/.gitkeep
+
+src/drawings/*
+!src/drawings/.gitkeep
+
+src/notes/*
+!src/notes/.gitkeep
+
+src/photo/*
+!src/photo/.gitkeep
+
+src/proposals/*
+!src/proposals/.gitkeep
+
+src/vectors/*
+!src/vectors/.gitkeep
 
 /tmpl/tex/build
 !/tmpl/tex/build/.gitkeep
