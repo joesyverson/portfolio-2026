@@ -18,6 +18,12 @@ _compile_tex () {
 	
 }
 
+_git_ls () { git ls; }
+
+_git_sync_ignore () {
+	git rm --cached "$1"
+}
+
 _install_deps () {
 	sudo pacman -Syu
 	sudo pacman -S --needed - < requirements.sh.txt 

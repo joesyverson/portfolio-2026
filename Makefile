@@ -16,6 +16,12 @@ compile-tex:
 default:
 	echo $(X)
 
+git-ls:
+	./Make.sh _git_ls
+
+git-ls:
+	./Make.sh _git_sync_ignore "$(T)"
+
 help:
 	@echo "Commands"
 	@echo "  compile-typst T=path/to/doc Make PDF of Typst markdown"
