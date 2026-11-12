@@ -2,6 +2,10 @@
 
 _DATE=$(date '+%Y-%m-%d-%H-%S')
 
+_back_up_src () {
+	_BASENAME=$(basename ${PWD})
+	rsync -PaAxv ${PWD}/ ../${_BASENAME}.bak/
+}
 
 _compile_typst () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)

@@ -4,6 +4,9 @@ SHELL := /bin/bash
 X=test
 T=
 
+back-up-src:
+	./Make.sh _back_up_src
+
 compile-typst:
 	./Make.sh _compile_typst "$(T)"
 
