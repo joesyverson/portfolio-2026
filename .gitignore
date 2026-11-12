@@ -6,34 +6,38 @@ sandbox/*
 
 src/cad/*
 !src/cad/.gitkeep
+!src/cad/dst/.gitkeep
 
 src/cam/*
 !src/cam/.gitkeep
+!src/cam/dst/.gitkeep
 
-src/drawings/*
-!src/drawings/.gitkeep
+src/camera/*
+!src/camera/.gitkeep
+!src/camera/dst/.gitkeep
 
 src/notes/*
 !src/notes/.gitkeep
+!src/notes/dst/.gitkeep
 
-src/photo/*
-!src/photo/.gitkeep
+src/scans/*
+!src/scans/.gitkeep
+!src/scans/dst/.gitkeep
 
-src/proposals/*
-!src/proposals/.gitkeep
+src/typ/*
+!src/typ/.gitkeep
+!src/typ/dst/.gitkeep
+
+src/tex/*
+!src/tex/.gitkeep
+!src/tex/dst/.gitkeep
+!src/tex/build/.gitkeep
 
 src/vectors/*
 !src/vectors/.gitkeep
-
-/tmpl/typ/dst/*
-!/tmpl/typ/dst/.gitkeep
-/tmpl/tex/dst/*
-!/tmpl/tex/dst/.gitkeep
-/tmpl/tex/build
-!/tmpl/tex/build/.gitkeep
+!src/vectors/dst/.gitkeep
 
 util/obsidian-parser/log/
 
 venv/
-
 
