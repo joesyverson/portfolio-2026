@@ -1,0 +1,113 @@
+\documentclass{article}
+
+\title{Tutorial Two}
+\author{Joseph Syverson}
+\date{\normalsize 10 {\textit Nov} 2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage{cfr-lm}
+\usepackage{blindtext}
+\usepackage{pangram}
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage[backend=biber]{biblatex}
+	\addbibresource{tmpl/tex/logo.bib}
+\usepackage{listings}
+	\lstset{basicstyle=\ttfamily}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}   
+
+\renewcommand{\baselinestretch}{1.15} %line spacing
+\setlength{\parskip}{0.8em} %size of paragraph spacing
+
+\begin{document}
+
+\maketitle
+
+\newpage
+\section{Section One}
+
+\subsection{Text}
+Hello, World. Start a new paragraph by entering a full new line in the markup. This will end the paragraph and cause the next to indent.
+
+\colorbox{yellow}{Auto indent.} \blindtext
+\newline \newline
+\textcolor{red}{This block is part of the previous paragraph, using} \texttt{\string\newline}, thus no indent. Another option for escaping {\LaTeX} functions for print is \lstinline!\newline!. \blindtext
+
+\newpage
+\subsection{Lists}\label{sec-list}
+\begin{enumerate}\label{list-enum}
+	\item One
+	\item Two
+	\item Quotes \label{item-quote}
+	\begin{itemize}
+		\item "Quote test."
+		\item Backtick apostroph
+		\begin{itemize}
+			\item ``Backtick-apostrophe test.''
+			\item `Backtick-apostrophe test.'
+		%\end{itemize} don't know why this is breaking
+	\end{itemize}
+	\item A'postrophe test.
+	\end{itemize}
+\end{enumerate}
+
+\subsection{Labels and References}
+
+Embedded lists are demoed at item \ref{item-quote} in \ref{list-enum} in \ref{sec-list}.
+
+\newpage
+\section{Images}
+\subsection{Orientation and Sizing}
+\begin{center}
+	%I DONT TRUST keepaspectratio -- keep it to width
+	\includegraphics[width=3in,height=2in,keepaspectratio]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}
+	% SET TO WIDTH OF TEXT -- COMBINE WITH DECIMAL FRACTION FOR PERCENT OF WIDTH
+	\includegraphics[width=\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}
+	%scale MEANINGLESS FOR SVG
+	\includegraphics[scale=0.1,angle=45]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}
+\end{center}
+
+\newpage
+\subsection{Text Wrap}
+\begin{wrapfigure}{r}{2.5in}
+	\footnotesize{\blindtext}
+	\caption{\textit {Yes even the text has captions}}
+\end{wrapfigure}
+\blindtext
+
+\begin{wrapfigure}{r}{2in}
+	\centering
+	\includegraphics[width=1.5in]{src/vectors/dst/la-leg_favicon.png}
+	\caption{Caption here}
+\end{wrapfigure}
+
+\blindtext
+
+\newpage
+\subsection{Catalogous Alignment}
+\begin{figure}[ht]
+	\centering
+	\subcaptionbox{Favicon}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_favicon.png}} \hfill
+	\subcaptionbox{Logo}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_logo.png}} \hfill
+	\subcaptionbox{Wordmark}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}} 
+	\caption{La Leg Assets}
+\end{figure}
+
+\subsection{Citation}
+\begin{itemize}
+	\item In text citation: \textcite{monsieurD}
+	\item Parenthetical citation: \parencite{frameClassic} 
+\end{itemize}
+
+\printbibliography[title={Sources}]
+
+\newpage
+\pangram
+
+\end{document}
+
