@@ -1,3 +1,7 @@
+
+cnf/.secret/*
+!cnf/.secret/.gitkeep
+
 log/*
 !/log/.gitkeep
 
@@ -15,6 +19,10 @@ src/cam/*
 src/camera/*
 !src/camera/.gitkeep
 !src/camera/dst/.gitkeep
+
+src/dcim/*
+!src/dcim/.gitkeep
+!src/dcim/dst/.gitkeep
 
 src/notes/*
 !src/notes/.gitkeep
