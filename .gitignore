@@ -46,6 +46,10 @@ src/vectors/*
 !src/vectors/dst/.gitkeep
 
 util/obsidian-parser/log/
+!util/obsidian-parser/log/.gitkeep
+
+util/tmpl/dst/
+!util/tmpl/dst/.gitkeep
 
 venv/
 

@@ -1,0 +1,46 @@
+\documentclass{\JINJAVAR{data.document_class}}
+
+\title{\JINJAVAR{data.title}}
+\author{Joseph Syverson}
+
+\usepackage[utf8]{inputenc}
+\usepackage[heightrounded]{geometry}
+\usepackage{cfr-lm}
+\usepackage{blindtext}
+\usepackage{pangram}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,float}
+	\graphicspath{{./}}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage[backend=biber]{biblatex}
+	\addbibresource{src/tex/logo.bib}
+\usepackage{listings}
+	\lstset{basicstyle=\ttfamily}
+\usepackage[bottom]{footmisc}
+\usepackage[calc,english,showdow]{datetime2}
+	\DTMsavenow{now}
+	\date{\normalsize{
+		\DTMshortweekdayname{\DTMfetchdow{now}}
+		\number\DTMfetchday{now} \space
+		\DTMshortmonthname{\DTMfetchmonth{now}}
+		\number\DTMfetchyear{now}
+	}}
+\usepackage{fancyhdr}
+	\fancyhf{}
+	\fancyhead[C]{\textsc{\footnotesize{joseph syverson}}}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0.05pt}
+	\pagestyle{fancy}
+\usepackage{subfiles}
+
+\setcounter{tocdepth}{2}
+\titlelabel{\makebox[0pt][r]{\thetitle\hspace{1em}}}
+
+\begin{document}
+
+\maketitle
+
+\end{document}
