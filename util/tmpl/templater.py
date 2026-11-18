@@ -12,11 +12,13 @@ class Templater:
         # args are relative paths of project root
         # properties are paths relative to the template environment
         # thus the string manipulation for property init
-
         self.render = args.render 
         self.data = args.data
         self.workdir = '/'.join(args.template.split('/')[:-1])
-        # mod for Latex. Disruptive enough that Latex ought to have a special templater
+
+        # mod for Latex
+        # disruptive enough that Latex ought to have a special templater
+        # ref: https://manu.hbrt.eu/latex-generator-using-jinja.html
         self.jinvironment = Environment(
                 loader=FileSystemLoader(self.workdir),
                 block_start_string='\JINJA{',
@@ -27,6 +29,7 @@ class Templater:
                 comment_end_string='}',
                 autoescape=False
         )
+
         self.template = self.jinvironment.get_template(args.template.split('/')[-1])
         self.content = None
 

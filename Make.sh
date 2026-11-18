@@ -18,6 +18,42 @@ _compile_tex () {
 	
 }
 
+
+_compile_scad_2d () {
+	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .scad)
+	echo "INFO: process DXF"
+	openscad -o src/cad/dst/${_BASENAME}.dxf $1
+	echo "INFO: process SVG"
+	openscad -o src/cad/dst/${_BASENAME}.svg $1
+	echo "INFO: process PNGs"
+	openscad --viewall --autocenter -o src/cad/dst/${_BASENAME}.png $1
+}
+
+_compile_scad_3d () {
+	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .scad)
+	#shift
+	#_DISTANCE=${2}
+	echo "INFO: process STL"
+	openscad -o src/cad/dst/${_BASENAME}.stl $1
+	echo "INFO: process PNGs"
+	# Top-down view (default)
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,0,0,0,0 --viewall -o src/cad/dst/${_BASENAME}-top.png $1
+	# Front view
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,90,0,0,0 --viewall -o src/cad/dst/${_BASENAME}-front.png $1
+	# Right view
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,90,0,90,0 --viewall -o src/cad/dst/${_BASENAME}-right.png $1
+	# Left view
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,90,0,270,0 --viewall -o src/cad/dst/${_BASENAME}-left.png $1
+	# 3/4 view (common "hero" angle)
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,45,0,45,0 --viewall -o src/cad/dst/${_BASENAME}-triquart-45.png $1
+	# 3/4 view (isometric)
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,30,30,0,0 --viewall -o src/cad/dst/${_BASENAME}-triquart-30.png $1
+	# Back view
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,90,0,180,0 --viewall -o src/cad/dst/${_BASENAME}-back.png $1
+	# Bottom view
+	openscad --view=axes,scales --projection=ortho --camera=0,0,0,0,90,0,0 --viewall -o src/cad/dst/${_BASENAME}-bottom.png $1
+}
+
 _git_ls () { git ls-files; }
 
 _git_sync_ignore () {

@@ -11,11 +11,14 @@ X=test
 back-up-src:
 	./Make.sh _back_up_src
 
-compile-typst:
-	./Make.sh _compile_typst "$(T)"
+compile-scad-3d:
+	./Make.sh _compile_scad_3d "$(T)"
 
 compile-tex:
 	./Make.sh _compile_tex "$(T)"
+
+compile-typst:
+	./Make.sh _compile_typst "$(T)"
 
 default:
 	echo $(X)
