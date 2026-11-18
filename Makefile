@@ -12,7 +12,7 @@ back-up-src:
 	./Make.sh _back_up_src
 
 compile-scad-3d:
-	./Make.sh _compile_scad_3d "$(T)"
+	./Make.sh _compile_scad_3d "$(T)" "$(D)"
 
 compile-tex:
 	./Make.sh _compile_tex "$(T)"

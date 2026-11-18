@@ -8,8 +8,9 @@ log/*
 sandbox/*
 !sandbox/.gitkeep
 
-src/cad/*
+src/cad/
 !src/cad/.gitkeep
+!src/cad/cnf/.gitkeep
 !src/cad/dst/.gitkeep
 
 src/cam/*
