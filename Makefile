@@ -41,8 +41,11 @@ help:
 	@echo "  image-convert T=path/to/target D=endFileFormat                                    Convert image format"
 	@echo "  image-process-autoproof T=path/to/target D=compressionPercent                     Output balance proof for raw image"
 	@echo "  image-process-profile T=path/to/target C=path/to/profile D=compressionPercent     Output JPG from raw image using profile"
+	@echo "  image-process-profile-batch T=\"'/path/to/target/BASHglob'\"                        Process profile for a batch of images using BASH glob"
+	@echo "                              C=path/to/profile  D=compressionPercent"
 	@echo "  image-process-rawproof T=path/to/target D=compressionPercent                      Output processed JPG copy of raw image"
 	@echo "  image-process-sidecar T=path/to/target D=compressionPercent                       Output JPG from raw image using sidecar profile"
+	@echo "  image-process-suite T=path/to/target C=path/to/profile D=compressionPercent       Process autoproof, raw proof, profile and side car from raw image"
 	@echo "  image-shrink T=path/to/target D=endPercentage                                     Shrink an image to percentage of original size"
 	@echo "  install-deps                                                                      Install dependencies"
 	@echo "  obsidian-parser                                                                   Find notes with art ideas, which are not tagged"
@@ -54,8 +57,10 @@ help:
 	@echo "  make image-convert T=src/dcim/buttressed-sketchbooks-and-fragments_iphone_1.jpg D=png"
 	@echo "  make image-process-autoproof T=src/dcim/IMG_1346.CR3 D=50"
 	@echo "  make image-process-profile T=src/dcim/IMG_1346.CR3 C=src/dcim/cnf/rawproof-CR3.pp3 D=50"
+	@echo "  make image-process-profile-batch T=\"'src/dcim/IMG_02*.CR3'\" C=src/dcim/cnf/testBatch-IMG_0268.CR3.pp3 D=50"
 	@echo "  make image-process-rawproof T=src/dcim/IMG_1346.CR3 D=50"
 	@echo "  make image-process-sidecar T=src/dcim/IMG_1346.CR3 D=50"
+	@echo "  make image-process-suite T=src/dcim/test-IMG_1346.CR3 C=src/dcim/cnf/test-IMG_1346.CR3.pp3 D=50"
 	@echo "  make image-shrink T=src/dcim/buttressed-sketchbooks-and-fragments_iphone_1.jpg D=50"
 	@echo "  make render-template S=util/tmpl/tutorial.tmpl T=util/tmpl/dst/test2.txt D='just checking'"
 	@echo "  make render-template-tex T=src/tex/portfolio-2026-architecture-2.tex dc=article tt=Portfolio-2"
@@ -70,11 +75,17 @@ image-process-autoproof:
 image-process-profile:
 	./Make.sh _image_process_profile $(T) $(C) $(D)
 
+image-process-profile-batch:
+	./Make.sh _image_process_profile_batch $(T) $(C) $(D)
+
 image-process-rawproof:
 	./Make.sh _image_process_rawproof $(T) $(D)
 
 image-process-sidecar:
 	./Make.sh _image_process_sidecar $(T) $(D)
+
+image-process-suite:
+	./Make.sh _image_process_suite $(T) $(C) $(D)
 
 image-shrink:
 	./Make.sh _image_shrink $(T) $(D)

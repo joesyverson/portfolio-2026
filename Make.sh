@@ -88,6 +88,7 @@ _image_convert () {
 
 
 _image_process_autoproof () {
+	echo "INFO: autoproof"
 	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
 	_EXT=${_FILE_OR_DIR##*.}
@@ -98,6 +99,7 @@ _image_process_autoproof () {
 }
 
 _image_process_profile () {
+	echo "INFO: custom process"
 	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
 	_PROFILE=$(echo "$1" | cut -d ' ' -f 2)
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 3)
@@ -110,7 +112,18 @@ _image_process_profile () {
 	else echo "ERRO: a profile does not yet exist for this format. Exiting..."; exit 1; fi
 }
 
+_image_process_profile_batch () {
+	echo "INFO: batch custom process"
+	_PATTERN=$(echo "$1" | cut -d ' ' -f 1)
+	_PROFILE=$(echo "$1" | cut -d ' ' -f 2)
+	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 3)
+	for F in $(ls $_PATTERN ); do
+		_image_process_profile "${F} ${_PROFILE} ${_COMPRESSION}"
+	done
+}
+
 _image_process_rawproof () {
+	echo "INFO: raw proof"
 	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
 	_EXT=${_FILE_OR_DIR##*.}
@@ -124,6 +137,7 @@ _image_process_rawproof () {
 }
 
 _image_process_sidecar () {
+	echo "INFO: sidecar process"
 	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
 	_EXT=${_FILE_OR_DIR##*.}
@@ -133,6 +147,16 @@ _image_process_sidecar () {
 		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg -j${_COMPRESSION} -s -Y -c $_FILE_OR_DIR
 		rm src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg.pp3
 	else echo "ERRO: you must create a sidecar. Open the raw in Rawtherapee to do so."; fi
+}
+
+_image_process_suite () {
+	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
+	_CUSTOM_PROFILE=$(echo "$1" | cut -d ' ' -f 2)
+	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 3)
+	_image_process_autoproof "${_FILE_OR_DIR} ${_COMPRESSION}"
+	_image_process_profile "${_FILE_OR_DIR} ${_CUSTOM_PROFILE} ${_COMPRESSION}"
+	_image_process_rawproof "${_FILE_OR_DIR} ${_COMPRESSION}"
+	_image_process_sidecar "${_FILE_OR_DIR} ${_COMPRESSION}"
 }
 
 _image_shrink () {
