@@ -1,10 +1,12 @@
 biber
 f3d
 ffmpeg
+imagemagick
 inkscape
 jupyter-notebook
 openscad
 python-virtualenv
+rawtherapee
 sagemath
 texlive
 typst

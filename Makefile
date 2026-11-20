@@ -1,6 +1,7 @@
 SHELL := /bin/bash
 .PHONY: help
 
+C=cnf
 D=dta
 dc=documentClass
 S=src
@@ -37,6 +38,12 @@ help:
 	@echo "  git-ls                                                                            List files tracked by Git"
 	@echo "  git-sync-ignore                                                                   Drop ignored files from Git cache (forget them)"
 	@echo "  help                                                                              Print this menu"
+	@echo "  image-convert T=path/to/target D=endFileFormat                                    Convert image format"
+	@echo "  image-process-autoproof T=path/to/target D=compressionPercent                     Output balance proof for raw image"
+	@echo "  image-process-profile T=path/to/target C=path/to/profile D=compressionPercent     Output JPG from raw image using profile"
+	@echo "  image-process-rawproof T=path/to/target D=compressionPercent                      Output processed JPG copy of raw image"
+	@echo "  image-process-sidecar T=path/to/target D=compressionPercent                       Output JPG from raw image using sidecar profile"
+	@echo "  image-shrink T=path/to/target D=endPercentage                                     Shrink an image to percentage of original size"
 	@echo "  install-deps                                                                      Install dependencies"
 	@echo "  obsidian-parser                                                                   Find notes with art ideas, which are not tagged"
 	@echo "  render-template S=source/template T=target/output/file D='Text data to rendered'  Interpolate text data into template"
@@ -44,9 +51,33 @@ help:
 	@echo "  render-template-tex-subfile T=target/output/file D='Parent TeX document path'     Interpolate main TeX document path into subfile"
 	@echo ""
 	@echo "EXAMPLES"
+	@echo "  make image-convert T=src/dcim/buttressed-sketchbooks-and-fragments_iphone_1.jpg D=png"
+	@echo "  make image-process-autoproof T=src/dcim/IMG_1346.CR3 D=50"
+	@echo "  make image-process-profile T=src/dcim/IMG_1346.CR3 C=src/dcim/cnf/rawproof-CR3.pp3 D=50"
+	@echo "  make image-process-rawproof T=src/dcim/IMG_1346.CR3 D=50"
+	@echo "  make image-process-sidecar T=src/dcim/IMG_1346.CR3 D=50"
+	@echo "  make image-shrink T=src/dcim/buttressed-sketchbooks-and-fragments_iphone_1.jpg D=50"
 	@echo "  make render-template S=util/tmpl/tutorial.tmpl T=util/tmpl/dst/test2.txt D='just checking'"
 	@echo "  make render-template-tex T=src/tex/portfolio-2026-architecture-2.tex dc=article tt=Portfolio-2"
 	@echo "  make render-template-tex-subfile T=src/tex/tutorial-template-subfile.tex D=src/tex/tutorial-subfile.tex"
+
+image-convert:
+	./Make.sh _image_convert $(T) $(D)
+
+image-process-autoproof:
+	./Make.sh _image_process_autoproof $(T) $(D)
+
+image-process-profile:
+	./Make.sh _image_process_profile $(T) $(C) $(D)
+
+image-process-rawproof:
+	./Make.sh _image_process_rawproof $(T) $(D)
+
+image-process-sidecar:
+	./Make.sh _image_process_sidecar $(T) $(D)
+
+image-shrink:
+	./Make.sh _image_shrink $(T) $(D)
 
 install-deps:
 	./Make.sh _install_deps

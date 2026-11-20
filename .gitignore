@@ -38,13 +38,6 @@ src/notes/**
 #!src/notes/.gitkeep
 #!src/notes/dst/.gitkeep
 
-src/scans/**
-!src/scans/**/
-!src/scans/**/.gitkeep
-#src/scans/*
-#!src/scans/.gitkeep
-#!src/scans/dst/.gitkeep
-
 src/typ/**
 !src/typ/**/
 !src/typ/**/.gitkeep

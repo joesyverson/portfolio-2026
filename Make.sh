@@ -1,5 +1,11 @@
 #! /bin/bash
 
+# NOTE: patter match
+# image-process-profile-dng
+# image-process-profile-cr3
+# image-process-proof-dng
+# image-process-proof-cr3
+
 _DATE=$(date '+%Y-%m-%d-%H-%S')
 
 _back_up_src () {
@@ -70,6 +76,73 @@ _git_ls () { git ls-files; }
 
 _git_sync_ignore () {
 	git rm --cached "$1"
+}
+
+_image_convert () {
+	_IMG=$(echo "$1" | cut -d ' ' -f 1)
+	_OUT_EXT=$(echo "$1" | cut -d ' ' -f 2)
+	_IN_EXT=${_IMG##*.}
+	_BASENAME=$(basename $_IMG .${_IN_EXT})
+	magick convert ${_IMG} src/dcim/dst/${_BASENAME}.${_OUT_EXT}
+}
+
+
+_image_process_autoproof () {
+	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
+	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
+	_EXT=${_FILE_OR_DIR##*.}
+	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	# autoproof | outputDirOrFile fast overwrite inputDirOrFile
+	rawtherapee-cli -O src/dcim/dst/${_BASENAME}_auto_p${_COMPRESSION}.jpg -j${_COMPRESSION} -f -Y -c $_FILE_OR_DIR
+	rm src/dcim/dst/${_BASENAME}_auto_p${_COMPRESSION}.jpg.pp3
+}
+
+_image_process_profile () {
+	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
+	_PROFILE=$(echo "$1" | cut -d ' ' -f 2)
+	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 3)
+	_EXT=${_FILE_OR_DIR##*.}
+	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	if [ -f $_PROFILE ]; then
+		# profile | outputDirOrFile profile jpgcompression overwrite inputDirOrFile
+		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_profile_p${_COMPRESSION}.jpg -p $_PROFILE -j${_COMPRESSION} -Y -c $_FILE_OR_DIR
+		rm src/dcim/dst/${_BASENAME}_profile_p${_COMPRESSION}.jpg.pp3
+	else echo "ERRO: a profile does not yet exist for this format. Exiting..."; exit 1; fi
+}
+
+_image_process_rawproof () {
+	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
+	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
+	_EXT=${_FILE_OR_DIR##*.}
+	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	_PROFILE=src/dcim/cnf/rawproof-${_EXT}.pp3
+	if [ -f $_PROFILE ]; then
+		# rawproof | outputDirOrFile profile jpgcompression overwrite inputDirOrFile
+		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_raw_p${_COMPRESSION}.jpg -p $_PROFILE -j${_COMPRESSION} -Y -c $_FILE_OR_DIR
+		rm src/dcim/dst/${_BASENAME}_raw_p${_COMPRESSION}.jpg.pp3
+	else echo "ERRO: a profile does not yet exist for this format. Exiting..."; exit 1; fi
+}
+
+_image_process_sidecar () {
+	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
+	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
+	_EXT=${_FILE_OR_DIR##*.}
+	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	if [ -f ${_FILE_OR_DIR}.pp3 ]; then
+		# sidecar profile | outputDirOrFile useSidecarIfPres jpgcompression overwrite inputDirOrFile
+		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg -j${_COMPRESSION} -s -Y -c $_FILE_OR_DIR
+		rm src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg.pp3
+	else echo "ERRO: you must create a sidecar. Open the raw in Rawtherapee to do so."; fi
+}
+
+_image_shrink () {
+	_IMG=$(echo "$1" | cut -d ' ' -f 1)
+	_SHRINKAGE=$(echo "$1" | cut -d ' ' -f 2)
+	_EXT=${_IMG##*.}
+	if echo $_EXT | grep -Ei 'jpg|jpeg' > /dev/null; then
+		_BASENAME=$(basename $_IMG .${_EXT})
+		magick convert -resize ${_SHRINKAGE}% ${_IMG} src/dcim/dst/${_BASENAME}_p${_SHRINKAGE}.jpg
+	else echo "ERRO: image must be converted to JPG/JPEG before shrinkage."; return 1; fi
 }
 
 _install_deps () {
