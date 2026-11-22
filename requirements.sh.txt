@@ -1,10 +1,12 @@
 biber
 f3d
 ffmpeg
+freecad
 imagemagick
 inkscape
 jupyter-notebook
 openscad
+prusa-slicer
 python-virtualenv
 rawtherapee
 sagemath

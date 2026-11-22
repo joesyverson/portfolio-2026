@@ -51,25 +51,28 @@ _compile_scad_3d () {
 	echo "INFO: SCAD ARGS: ${_S_ARGS[@]}" 
 
 	echo "INFO: process STL"
-	openscad "${_S_ARGS[@]}" -o src/cad/dst/${_BASENAME}.stl $_RUN_FILE
+	openscad "${_S_ARGS[@]}" -o src/cad-cam/dst/${_BASENAME}.stl $_RUN_FILE
+
+	echo "INFO: process GCODE"
+	prusa-slicer --export-gcode src/cad-cam/dst/${_BASENAME}.stl --output src/cad-cam-cam/dst/${_BASENAME}.gcode
 	
 	echo "INFO: process PNGs"
 	# Top-down view (default)
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,0,0,0,0 --viewall -o src/cad/dst/${_BASENAME}-top.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,0,0,0,0 --viewall -o src/cad-cam/dst/${_BASENAME}-top.png $_RUN_FILE
 	# Front view
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,0,0 --viewall -o src/cad/dst/${_BASENAME}-front.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,0,0 --viewall -o src/cad-cam/dst/${_BASENAME}-front.png $_RUN_FILE
 	# Right view
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,90,0 --viewall -o src/cad/dst/${_BASENAME}-right.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,90,0 --viewall -o src/cad-cam/dst/${_BASENAME}-right.png $_RUN_FILE
 	# Left view
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,270,0 --viewall -o src/cad/dst/${_BASENAME}-left.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,270,0 --viewall -o src/cad-cam/dst/${_BASENAME}-left.png $_RUN_FILE
 	# 3/4 view (common "hero" angle)
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,45,0,45,0 --viewall -o src/cad/dst/${_BASENAME}-triquart-45.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,45,0,45,0 --viewall -o src/cad-cam/dst/${_BASENAME}-triquart-45.png $_RUN_FILE
 	# 3/4 view (isometric)
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,30,30,0,0 --viewall -o src/cad/dst/${_BASENAME}-triquart-30.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,30,30,0,0 --viewall -o src/cad-cam/dst/${_BASENAME}-triquart-30.png $_RUN_FILE
 	# Back view
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,180,0 --viewall -o src/cad/dst/${_BASENAME}-back.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,90,0,180,0 --viewall -o src/cad-cam/dst/${_BASENAME}-back.png $_RUN_FILE
 	# Bottom view
-	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,0,90,0,0 --viewall -o src/cad/dst/${_BASENAME}-bottom.png $_RUN_FILE
+	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,0,90,0,0 --viewall -o src/cad-cam/dst/${_BASENAME}-bottom.png $_RUN_FILE
 }
 
 _git_ls () { git ls-files; }

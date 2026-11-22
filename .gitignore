@@ -8,57 +8,29 @@ log/*
 sandbox/*
 !sandbox/.gitkeep
 
-src/cad/**
-!src/cad/**/
-!src/cad/**/.gitkeep
-
-#!src/cad/.gitkeep
-#!src/cad/cnf/.gitkeep
-#!src/cad/dst/.gitkeep
-
-src/cam/**
-!src/cam/**/
-!src/cam/**/.gitkeep
-
-#src/cam/*
-#!src/cam/.gitkeep
-#!src/cam/dst/.gitkeep
+src/cad-cam/**
+!src/cad-cam/**/
+!src/cad-cam/**/.gitkeep
 
 src/dcim/**
 !src/dcim/**/
 !src/dcim/**/.gitkeep
-#src/dcim/*
-#!src/dcim/.gitkeep
-#!src/dcim/dst/.gitkeep
 
 src/notes/**
 !src/notes/**/
 !src/notes/**/.gitkeep
-#src/notes/*
-#!src/notes/.gitkeep
-#!src/notes/dst/.gitkeep
 
 src/typ/**
 !src/typ/**/
 !src/typ/**/.gitkeep
-#src/typ/*
-#!src/typ/.gitkeep
-#!src/typ/dst/.gitkeep
 
 src/tex/**
 !src/tex/**/
 !src/tex/**/.gitkeep
-#src/tex/*
-#!src/tex/.gitkeep
-#!src/tex/dst/.gitkeep
-#!src/tex/build/.gitkeep
 
 src/vectors/**
 !src/vectors/**/
 !src/vectors/**/.gitkeep
-#src/vectors/*
-#!src/vectors/.gitkeep
-#!src/vectors/dst/.gitkeep
 
 util/obsidian-parser/log/
 !util/obsidian-parser/log/.gitkeep
