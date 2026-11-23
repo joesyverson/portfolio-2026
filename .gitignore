@@ -32,10 +32,13 @@ src/vectors/**
 !src/vectors/**/
 !src/vectors/**/.gitkeep
 
-util/obsidian-parser/log/
+tmp/*
+!tmp/.gitkeep
+
+util/obsidian-parser/log/*
 !util/obsidian-parser/log/.gitkeep
 
-util/tmpl/dst/
+util/tmpl/dst/*
 !util/tmpl/dst/.gitkeep
 
 venv/

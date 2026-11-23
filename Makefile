@@ -51,7 +51,7 @@ help:
 	@echo "  install-deps                                                                      Install dependencies"
 	@echo "  obsidian-parser                                                                   Find notes with art ideas, which are not tagged"
 	@echo "  render-template S=source/template T=target/output/file D='Text data to rendered'  Interpolate text data into template"
-	@echo "  make render-template-tex T=target/output/file dc=documentClass tt=title           Interpolate variable props into new TeX"
+	@echo "  render-template-tex T=target/output/file dc=documentClass tt=title           Interpolate variable props into new TeX"
 	@echo "  render-template-tex-subfile T=target/output/file D='Parent TeX document path'     Interpolate main TeX document path into subfile"
 	@echo ""
 	@echo "EXAMPLES"
