@@ -1,0 +1,14 @@
+\contentsline {section}{\numberline {I}Section One}{1}{}%
+\contentsline {subsection}{\numberline {I.1}Text}{1}{}%
+\contentsline {subsection}{\numberline {I.2}Math}{2}{}%
+\contentsline {subsection}{\numberline {I.3}Lists}{2}{}%
+\contentsline {subsection}{\numberline {I.4}Labels and References}{2}{}%
+\contentsline {section}{\numberline {II}Images}{3}{}%
+\contentsline {subsection}{\numberline {II.1}Basic Figures}{3}{}%
+\contentsline {subsection}{\numberline {II.2}Orientation and Sizing}{4}{}%
+\contentsline {subsection}{\numberline {II.3}Advance Layout with Tabular}{5}{}%
+\contentsline {subsection}{\numberline {II.4}Text Wrap}{6}{}%
+\contentsline {subsection}{\numberline {II.5}Catalogous Alignment}{8}{}%
+\contentsline {section}{\numberline {III}Citation}{8}{}%
+\contentsline {subsection}{\numberline {III.1}Citing}{8}{}%
+\contentsline {subsection}{\numberline {III.2}Print Bibliography}{9}{}%

@@ -1,0 +1,15 @@
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'src/tex/build/tutorial-2.blg'
+[35] biber:342> INFO - === Fri Nov 13, 2026, 18:34:44
+[44] Biber.pm:421> INFO - Reading 'src/tex/build/tutorial-2.bcf'
+[80] Biber.pm:1002> INFO - Found 2 citekeys in bib section 0
+[88] Biber.pm:4487> INFO - Processing section 0
+[93] Biber.pm:4680> INFO - Looking for bibtex file 'src/tex/logo.bib' for section 0
+[94] bibtex.pm:1713> INFO - LaTeX decoding ...
+[95] bibtex.pm:1519> INFO - Found BibTeX data source 'src/tex/logo.bib'
+[116] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[116] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[116] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'en-US'
+[116] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[120] bbl.pm:676> INFO - Writing 'src/tex/build/tutorial-2.bbl' with encoding 'UTF-8'
+[120] bbl.pm:779> INFO - Output to src/tex/build/tutorial-2.bbl

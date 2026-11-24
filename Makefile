@@ -50,8 +50,8 @@ help:
 	@echo "  image-shrink T=path/to/target D=endPercentage                                     Shrink an image to percentage of original size"
 	@echo "  install-deps                                                                      Install dependencies"
 	@echo "  obsidian-parser                                                                   Find notes with art ideas, which are not tagged"
-	@echo "  render-template S=source/template T=target/output/file D='Text data to rendered'  Interpolate text data into template"
-	@echo "  render-template-tex T=target/output/file dc=documentClass tt=title           Interpolate variable props into new TeX"
+	@echo "  render-template S=source/template T=target/output/file D='Text data to render'    Interpolate text data into template"
+	@echo "  render-template-tex T=target/output/file dc=documentClass tt=title                Interpolate variable props into new TeX"
 	@echo "  render-template-tex-subfile T=target/output/file D='Parent TeX document path'     Interpolate main TeX document path into subfile"
 	@echo ""
 	@echo "EXAMPLES"
@@ -66,7 +66,7 @@ help:
 	@echo "  make image-shrink T=src/dcim/buttressed-sketchbooks-and-fragments_iphone_1.jpg D=50"
 	@echo "  make render-template S=util/tmpl/tutorial.tmpl T=util/tmpl/dst/test2.txt D='just checking'"
 	@echo "  make render-template-tex T=src/tex/portfolio-2026-architecture-2.tex dc=article tt=Portfolio-2"
-	@echo "  make render-template-tex-subfile T=src/tex/tutorial-template-subfile.tex D=src/tex/tutorial-subfile.tex"
+	@echo "  make render-template-tex-subfile T=src/tex/portfolio-2026-architecture_cv.tex D=src/tex/portfolio-2026-architecture.tex"
 
 image-convert:
 	./Make.sh _image_convert $(T) $(D)

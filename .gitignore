@@ -32,6 +32,10 @@ src/vectors/**
 !src/vectors/**/
 !src/vectors/**/.gitkeep
 
+src/web/**
+!src/web/**/
+!src/web/**/.gitkeep
+
 tmp/*
 !tmp/.gitkeep
 

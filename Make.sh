@@ -1,11 +1,5 @@
 #! /bin/bash
 
-# NOTE: patter match
-# image-process-profile-dng
-# image-process-profile-cr3
-# image-process-proof-dng
-# image-process-proof-cr3
-
 _DATE=$(date '+%Y-%m-%d-%H-%S')
 
 _back_up_src () {
@@ -15,12 +9,12 @@ _back_up_src () {
 
 _compile_typst () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)
-	typst compile -f pdf "$1" src/typ/dst/${_BASENAME}.pdf
+	typst compile -f pdf "$1" src/doc/dst/${_BASENAME}.pdf
 }
 
 _compile_tex () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)
-	latexmk -pdf -auxdir=src/tex/build/  -output-directory=src/tex/dst/ "$1" 
+	latexmk -pdf -auxdir=src/doc/build/  -output-directory=src/doc/dst/ "$1" 
 	
 }
 

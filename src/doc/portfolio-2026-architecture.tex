@@ -1,0 +1,170 @@
+\documentclass{article}
+
+\title{Portfolio}
+\author{Joseph Syverson}
+
+\usepackage[utf8]{inputenc}
+\usepackage[heightrounded]{geometry}
+\usepackage{cfr-lm}
+\usepackage{blindtext}
+\usepackage{textcase}
+\usepackage{pangram}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=darkgray,urlcolor=darkgray,citecolor=darkgray]{hyperref}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz,pgfplots}
+	\usetikzlibrary{positioning,matrix}
+\usepackage{graphicx,float}
+	\graphicspath{{./}}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage[backend=biber]{biblatex}
+	\addbibresource{src/doc/logo.bib}
+\usepackage{listings}
+	\lstset{basicstyle=\ttfamily}
+\usepackage[bottom]{footmisc}
+\usepackage[calc,english,showdow]{datetime2}
+	\DTMsavenow{now}
+	\date{\normalsize{
+		\DTMshortweekdayname{\DTMfetchdow{now}}
+		\number\DTMfetchday{now} \space
+		\DTMshortmonthname{\DTMfetchmonth{now}}
+		\number\DTMfetchyear{now}
+	}}
+\usepackage{fancyhdr}
+	\fancyhf{}
+	% assign subsection to header and wipe subsection number
+	\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+	\renewcommand{\subsectionmark}[1]{\markboth{#1}{}}
+	\fancyhead[C]{\MakeTextLowercase{\textsc{\footnotesize{\color{black}{\leftmark}}}}}
+	\fancyfoot[C]{\textsc{\footnotesize{\color{black}{joseph syverson}}}}
+	\fancyfoot[R]{\footnotesize{\color{black}{\textl{\thepage}}}}
+	\renewcommand{\headrulewidth}{0.00pt}
+	\pagestyle{fancy}
+\usepackage{subfiles}
+
+%\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{3}
+\titlelabel{\makebox[0pt][r]{\thetitle\hspace{1em}}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\clearpage
+
+\tableofcontents
+\setcounter{page}{1}
+\clearpage
+
+\section{Personal Statement}
+\subfile{src/doc/portfolio-2026-architecture_personal-statement.tex}
+\clearpage
+
+\section{History}
+\subsection{Sculpture}
+\subfile{src/doc/portfolio-2026-architecture_sculpture.tex}
+\clearpage
+
+\subsection{Publications}
+\subfile{src/doc/portfolio-2026-architecture_publications.tex}
+\clearpage
+
+\subfile{src/doc/portfolio-2026-architecture_good2go.tex}
+\clearpage
+
+\subsection{Photography}
+\subsubsection{35mm}
+\subfile{src/doc/portfolio-2026-architecture_35mm.tex}
+\clearpage
+\subsubsection{Digital and Analog Instant}
+
+\subfile{src/doc/portfolio-2026-architecture_instant.tex}
+\clearpage
+
+\section{Process}
+\subsection{Drawing}
+\subsubsection{Sketchbooks}
+\subfile{src/doc/portfolio-2026-architecture_sketchbooks.tex}
+\clearpage
+
+\subsubsection{Posinyms}
+\subfile{src/doc/portfolio-2026-architecture_posinyms.tex}
+\clearpage
+
+\subsection{Documentation}
+\subsubsection{Library}
+\subfile{src/doc/portfolio-2026-architecture_library.tex}
+\clearpage
+
+\subsubsection{Router}
+\subfile{src/doc/portfolio-2026-architecture_router.tex}
+\clearpage
+\subsubsection{Search}
+\subfile{src/doc/portfolio-2026-architecture_search.tex}
+\clearpage
+\subsubsection{Menu}
+\subfile{src/doc/portfolio-2026-architecture_menu.tex}
+\clearpage
+
+\subsection{Photography}
+\subfile{src/doc/portfolio-2026-architecture_ricoh.tex}
+\clearpage
+
+\subsection{Metaphysics and the Philosophy of History}
+\subfile{src/doc/portfolio-2026-architecture_metaphysics-history.tex}
+\clearpage
+
+\section{Reproduction}
+\subsection{Branding}
+\subsubsection{Identity}
+\subfile{src/doc/portfolio-2026-architecture_identity.tex}
+\clearpage
+
+\subsubsection{Promotion}
+\subfile{src/doc/portfolio-2026-architecture_promotion.tex}
+\clearpage
+
+\subsection{Analytic of Representation}
+\subfile{src/doc/portfolio-2026-architecture_representation-analysis.tex}
+\clearpage
+
+\subsection{Processor}
+\subfile{src/doc/portfolio-2026-architecture_processor.tex}
+\clearpage
+
+\subsection{Compiler}
+\subsubsection{Text Pipeline}
+\subfile{src/doc/portfolio-2026-architecture_text-pipeline.tex}
+
+\subsubsection{Model Pipeline}
+\subfile{src/doc/portfolio-2026-architecture_model-pipeline.tex}
+\clearpage
+
+\subsection{Abbreviated Plan of Execution and Dependency Logic}
+\subfile{src/doc/portfolio-2026-architecture_plan.tex}
+\clearpage
+
+\section{Preproduction}
+% move drawing night here -- a better version of it, if you get to this
+\clearpage
+
+\section{Logs}
+\subsection{Daily}
+\subfile{src/doc/portfolio-2026-architecture_daily.tex}
+\clearpage
+
+\subsection{Git}
+\subfile{src/doc/portfolio-2026-architecture_git.tex}
+\clearpage
+
+\section{Curriculum Vitae}
+\subfile{src/doc/portfolio-2026-architecture_cv.tex}
+\clearpage
+
+\section{Contact}
+\subfile{src/doc/portfolio-2026-architecture_contact.tex}
+\clearpage
+
+\end{document}
+

@@ -1,0 +1,9 @@
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'src/tex/build/pangram.blg'
+[36] biber:342> INFO - === Fri Nov 13, 2026, 18:40:27
+[45] Biber.pm:421> INFO - Reading 'src/tex/build/pangram.bcf'
+[80] Biber.pm:1002> INFO - Found 0 citekeys in bib section 0
+[89] bbl.pm:676> INFO - Writing 'src/tex/build/pangram.bbl' with encoding 'UTF-8'
+[89] bbl.pm:779> INFO - Output to src/tex/build/pangram.bbl
+[89] Biber.pm:132> WARN - The file 'src/tex/build/pangram.bcf' does not contain any citations!
+[89] Biber.pm:134> INFO - WARNINGS: 1
