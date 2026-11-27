@@ -20,13 +20,9 @@ src/notes/**
 !src/notes/**/
 !src/notes/**/.gitkeep
 
-src/typ/**
-!src/typ/**/
-!src/typ/**/.gitkeep
-
-src/tex/**
-!src/tex/**/
-!src/tex/**/.gitkeep
+src/doc/**
+!src/doc/**/
+!src/doc/**/.gitkeep
 
 src/vectors/**
 !src/vectors/**/
