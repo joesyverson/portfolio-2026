@@ -1,9 +1,0 @@
-[0] Config.pm:329> INFO - This is Biber 2.22
-[0] Config.pm:332> INFO - Logfile is 'src/doc/build/portfolio-2026-architecture.blg'
-[38] biber:342> INFO - === Tue Nov 24, 2026, 13:42:25
-[46] Biber.pm:421> INFO - Reading 'src/doc/build/portfolio-2026-architecture.bcf'
-[83] Biber.pm:1002> INFO - Found 0 citekeys in bib section 0
-[92] bbl.pm:676> INFO - Writing 'src/doc/build/portfolio-2026-architecture.bbl' with encoding 'UTF-8'
-[92] bbl.pm:779> INFO - Output to src/doc/build/portfolio-2026-architecture.bbl
-[92] Biber.pm:132> WARN - The file 'src/doc/build/portfolio-2026-architecture.bcf' does not contain any citations!
-[92] Biber.pm:134> INFO - WARNINGS: 1

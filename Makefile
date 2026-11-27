@@ -24,6 +24,12 @@ compile-typst:
 default:
 	echo $(X)
 
+document-separate:
+	./Make.sh _document_separate $(T) $(D)
+
+document-convert:
+	./Make.sh _document_convert $(T)
+
 git-ls:
 	./Make.sh _git_ls
 
@@ -36,6 +42,8 @@ help:
 	@echo "   compile-tex T=path/to/doc                                                         Make PDF of LaTeX markdown"
 	@echo "   compile-scad-3d T=path/to/scad D=path/to/cnf                                      Make STL, GCode, PNG views of SCAD"
 	@echo "   compile-typst T=path/to/doc                                                       Make PDF of Typst markdown"
+	@echo "   document-convert T=path/to/doc                                                    Convert PDF to PNG"
+	@echo "   document-separate T=path/to/doc D=firstPage,lastPage                              Extract pages from PDF to sub-PDF"
 	@echo "   git-ls                                                                            List files tracked by Git"
 	@echo "   git-sync-ignore                                                                   Drop ignored files from Git cache (forget them)"
 	@echo "   help                                                                              Print this menu"
@@ -56,6 +64,8 @@ help:
 	@echo ""
 	@echo " EXAMPLES"
 	@echo "   make compile-scad-3d T=src/cad/exp-01-staircase.scad D=src/cad/cnf/exp-01-staircase.cnf"
+	@echo "   make document-convert T=src/doc/dst/portfolio-2026-architecture_model-pipeline_p2-2.pdf"
+	@echo "   make document-separate T=src/doc/dst/portfolio-2026-architecture_model-pipeline.pdf D=2,2"
 	@echo "   make image-convert T=src/dcim/buttressed-sketchbooks-and-fragments_iphone_1.jpg D=png"
 	@echo "   make image-process-autoproof T=src/dcim/IMG_1346.CR3 D=50"
 	@echo "   make image-process-profile T=src/dcim/IMG_1346.CR3 C=src/dcim/cnf/rawproof-CR3.pp3 D=50"

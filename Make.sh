@@ -69,6 +69,24 @@ _compile_scad_3d () {
 	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,0,90,0,0 --viewall -o src/cad-cam/dst/${_BASENAME}-bottom.png $_RUN_FILE
 }
 
+_document_separate () {
+	_DOC=$(echo "$1" | cut -d ' ' -f 1)
+	_BASENAME=$(basename $_DOC .pdf)
+	_BOUNDS=$(echo "$1" | cut -d ' ' -f 2)
+	_FIRST=$(echo "$_BOUNDS" | cut -d ',' -f 1)
+	_LAST=$(echo "$_BOUNDS" | cut -d ',' -f 2)
+	pdfseparate -f $_FIRST -l $_LAST ${_DOC} src/doc/dst/${_BASENAME}_p${_FIRST}-${_LAST}.pdf
+}
+
+_document_convert () {
+	_IMG=$1
+	_BASENAME=$(basename $_IMG .pdf)
+	echo $_BASENAME
+	magick convert -density 288 ${_IMG} src/doc/dst/${_BASENAME}.png
+	#magick convert -density 288 ${_IMG} -resize 25% src/doc/dst/${_BASENAME}.png
+	echo "INFO: OUTP: src/doc/dst/${_BASENAME}.png"
+}
+
 _git_ls () { git ls-files; }
 
 _git_sync_ignore () {
