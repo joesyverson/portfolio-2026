@@ -10,5 +10,6 @@ prusa-slicer
 python-virtualenv
 rawtherapee
 sagemath
+simple-scan
 texlive
 typst

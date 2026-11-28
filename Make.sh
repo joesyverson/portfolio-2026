@@ -187,8 +187,11 @@ _image_shrink () {
 _install_deps () {
 	sudo pacman -Syu
 	sudo pacman -S --needed - < requirements.sh.txt 
+	echo "INFO: authorize privileges for access to saned and scanner groups."
+	sudo usermod -a -G saned $USER; sudo usermod -a -G scanner $USER
 	python -m venv venv
 	venv/bin/pip install -r requirements.py.txt
+	echo "INFO: log out, then in, to join scanner groups"
 }
 
 _obsidian_parser () {
@@ -201,6 +204,12 @@ _obsidian_parser () {
 		sleep 0.1
 	done | tee ${OLDPWD}/log/obsidian-parser_${_DATE}.log
 	popd
+}
+
+_peripheral_scan () {
+	_DST_FILE=$1
+	scanimage --format=tiff -o "$_DST_FILE"
+
 }
 
 _render_template () {

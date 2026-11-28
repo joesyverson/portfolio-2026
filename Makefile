@@ -108,6 +108,9 @@ install-deps:
 obsidian-parser:
 	./Make.sh _obsidian_parser
 
+peripheral-scan:
+	./Make.sh _peripheral_scan $(T)
+
 render-template:
 	./Make.sh _render_template "$(S)" "$(T)" "$(D)"
 
