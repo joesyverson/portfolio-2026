@@ -108,9 +108,11 @@ _image_process_autoproof () {
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
 	_EXT=${_FILE_OR_DIR##*.}
 	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	_OUTFILE=src/dcim/dst/${_BASENAME}_auto_p${_COMPRESSION}.jpg
 	# autoproof | outputDirOrFile fast overwrite inputDirOrFile
-	rawtherapee-cli -O src/dcim/dst/${_BASENAME}_auto_p${_COMPRESSION}.jpg -j${_COMPRESSION} -f -Y -c $_FILE_OR_DIR
-	rm src/dcim/dst/${_BASENAME}_auto_p${_COMPRESSION}.jpg.pp3
+	rawtherapee-cli -O $_OUTFILE -j${_COMPRESSION} -f -Y -c $_FILE_OR_DIR
+	rm ${_OUTFILE}.pp3
+	echo "INFO: OUTP: $_OUTFILE"
 }
 
 _image_process_profile () {
@@ -120,11 +122,13 @@ _image_process_profile () {
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 3)
 	_EXT=${_FILE_OR_DIR##*.}
 	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	_OUTFILE=src/dcim/dst/${_BASENAME}_profile_p${_COMPRESSION}.jpg 
 	if [ -f $_PROFILE ]; then
 		# profile | outputDirOrFile profile jpgcompression overwrite inputDirOrFile
-		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_profile_p${_COMPRESSION}.jpg -p $_PROFILE -j${_COMPRESSION} -Y -c $_FILE_OR_DIR
-		rm src/dcim/dst/${_BASENAME}_profile_p${_COMPRESSION}.jpg.pp3
+		rawtherapee-cli -O $_OUTFILE -p $_PROFILE -j${_COMPRESSION} -Y -c $_FILE_OR_DIR
+		rm ${_OUTFILE}.pp3
 	else echo "ERRO: a profile does not yet exist for this format. Exiting..."; exit 1; fi
+	echo "INFO: OUTP: $_OUTFILE"
 }
 
 _image_process_profile_batch () {
@@ -144,11 +148,13 @@ _image_process_rawproof () {
 	_EXT=${_FILE_OR_DIR##*.}
 	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
 	_PROFILE=src/dcim/cnf/rawproof-${_EXT}.pp3
+	_OUTFILE=src/dcim/dst/${_BASENAME}_raw_p${_COMPRESSION}.jpg 
 	if [ -f $_PROFILE ]; then
 		# rawproof | outputDirOrFile profile jpgcompression overwrite inputDirOrFile
-		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_raw_p${_COMPRESSION}.jpg -p $_PROFILE -j${_COMPRESSION} -Y -c $_FILE_OR_DIR
-		rm src/dcim/dst/${_BASENAME}_raw_p${_COMPRESSION}.jpg.pp3
+		rawtherapee-cli -O $_OUTFILE -p $_PROFILE -j${_COMPRESSION} -Y -c $_FILE_OR_DIR
+		rm ${_OUTFILE}.pp3
 	else echo "ERRO: a profile does not yet exist for this format. Exiting..."; exit 1; fi
+	echo "INFO: OUTP: $_OUTFILE"
 }
 
 _image_process_sidecar () {
@@ -157,21 +163,23 @@ _image_process_sidecar () {
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 2)
 	_EXT=${_FILE_OR_DIR##*.}
 	_BASENAME=$(basename ${_FILE_OR_DIR} .${_EXT})
+	_OUTFILE=src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg 
 	if [ -f ${_FILE_OR_DIR}.pp3 ]; then
 		# sidecar profile | outputDirOrFile useSidecarIfPres jpgcompression overwrite inputDirOrFile
-		rawtherapee-cli -O src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg -j${_COMPRESSION} -s -Y -c $_FILE_OR_DIR
-		rm src/dcim/dst/${_BASENAME}_sidecar_p${_COMPRESSION}.jpg.pp3
+		rawtherapee-cli -O $_OUTFILE -j${_COMPRESSION} -s -Y -c $_FILE_OR_DIR
+		rm ${_OUTFILE}.pp3
 	else echo "ERRO: you must create a sidecar. Open the raw in Rawtherapee to do so."; fi
+	echo "INFO: OUTP: $_OUTFILE"
 }
 
 _image_process_suite () {
 	_FILE_OR_DIR=$(echo "$1" | cut -d ' ' -f 1)
 	_CUSTOM_PROFILE=$(echo "$1" | cut -d ' ' -f 2)
 	_COMPRESSION=$(echo "$1" | cut -d ' ' -f 3)
-	_image_process_autoproof "${_FILE_OR_DIR} ${_COMPRESSION}"
-	_image_process_profile "${_FILE_OR_DIR} ${_CUSTOM_PROFILE} ${_COMPRESSION}"
-	_image_process_rawproof "${_FILE_OR_DIR} ${_COMPRESSION}"
-	_image_process_sidecar "${_FILE_OR_DIR} ${_COMPRESSION}"
+	_image_process_autoproof "${_FILE_OR_DIR} ${_COMPRESSION}" 
+	_image_process_profile "${_FILE_OR_DIR} ${_CUSTOM_PROFILE} ${_COMPRESSION}" 
+	_image_process_rawproof "${_FILE_OR_DIR} ${_COMPRESSION}" 
+	_image_process_sidecar "${_FILE_OR_DIR} ${_COMPRESSION}" 
 }
 
 _image_shrink () {
@@ -207,8 +215,8 @@ _obsidian_parser () {
 }
 
 _peripheral_scan () {
-	_DST_FILE=$1
-	scanimage --format=tiff -o "$_DST_FILE"
+	_OUT_FILE=$1
+	scanimage --format=tiff -o src/dcim/$_OUT_FILE
 
 }
 
@@ -245,6 +253,6 @@ _COMM="$1"
 shift
 _ARGS="$@"
 
-echo "$_COMM $_ARGS"
+#echo "$_COMM $_ARGS"
 $_COMM "$_ARGS"
 
