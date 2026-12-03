@@ -8,6 +8,10 @@ log/*
 sandbox/*
 !sandbox/.gitkeep
 
+src/blob/**
+!src/blob/**/
+!src/blob/**/.gitkeep
+
 src/cad-cam/**
 !src/cad-cam/**/
 !src/cad-cam/**/.gitkeep

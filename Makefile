@@ -120,3 +120,6 @@ render-template-tex:
 render-template-tex-subfile:
 	./Make.sh _render_template_tex_subfile "$(T)" "$(D)"
 
+url-to-qr:
+	./Make.sh _url_to_qr "$(T)"
+

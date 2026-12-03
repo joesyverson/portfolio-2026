@@ -8,6 +8,7 @@ jupyter-notebook
 openscad
 prusa-slicer
 python-virtualenv
+qrencode
 rawtherapee
 sagemath
 simple-scan

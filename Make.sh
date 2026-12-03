@@ -247,7 +247,14 @@ _render_template_tex_subfile () {
 	_render_template "$_TMPL $_RENDER $_DATA"
 }
 
-
+_url_to_qr () {
+	_URL="$1"
+	_SANSAN="$( echo $1 | sed 's+https://++g; s/www\.//g; s|[/?:@&=+#%]|-|g; s/^-+//g; s/-$//g' | tr '.' '-')"
+	_OUTFILE="src/blob/dst/${_SANSAN}.png"
+	printf "$_URL\n" > src/blob/${_SANSAN}.txt
+	qrencode -o $_OUTFILE $1
+	echo "INFO: OUTP: src/blob/dst/${_SANSAN}.png"
+}
 
 _COMM="$1"
 shift
