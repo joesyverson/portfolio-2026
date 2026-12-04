@@ -8,6 +8,10 @@ log/*
 sandbox/*
 !sandbox/.gitkeep
 
+src/archive/**
+!src/archive/**/
+!src/archive/**/.gitkeep
+
 src/blob/**
 !src/blob/**/
 !src/blob/**/.gitkeep
@@ -27,6 +31,10 @@ src/notes/**
 src/doc/**
 !src/doc/**/
 !src/doc/**/.gitkeep
+
+src/raster/**
+!src/raster/**/
+!src/raster/**/.gitkeep
 
 src/vectors/**
 !src/vectors/**/
