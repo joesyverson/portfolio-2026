@@ -90,7 +90,7 @@ _document_convert () {
 _git_ls () { git ls-files; }
 
 _git_sync_ignore () {
-	git rm --cached "$1"
+	git rm -r --cached "$1"
 }
 
 _image_convert () {
@@ -99,6 +99,7 @@ _image_convert () {
 	_IN_EXT=${_IMG##*.}
 	_BASENAME=$(basename $_IMG .${_IN_EXT})
 	magick convert ${_IMG} src/dcim/dst/${_BASENAME}.${_OUT_EXT}
+	echo "INFO: OUTP: src/dcim/dst/${_BASENAME}.${_OUT_EXT}"
 }
 
 
@@ -189,7 +190,9 @@ _image_shrink () {
 	if echo $_EXT | grep -Ei 'jpg|jpeg' > /dev/null; then
 		_BASENAME=$(basename $_IMG .${_EXT})
 		magick convert -resize ${_SHRINKAGE}% ${_IMG} src/dcim/dst/${_BASENAME}_p${_SHRINKAGE}.jpg
+		echo "INFO: OUTP: src/dcim/dst/${_BASENAME}_p${_SHRINKAGE}.jpg"
 	else echo "ERRO: image must be converted to JPG/JPEG before shrinkage."; return 1; fi
+	
 }
 
 _install_deps () {

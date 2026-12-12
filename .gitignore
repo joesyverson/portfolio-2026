@@ -8,9 +8,9 @@ log/*
 sandbox/*
 !sandbox/.gitkeep
 
-src/archive/**
-!src/archive/**/
-!src/archive/**/.gitkeep
+archive/**
+!archive/**/
+!archive/**/.gitkeep
 
 src/blob/**
 !src/blob/**/
