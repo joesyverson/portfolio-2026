@@ -69,15 +69,6 @@ _compile_scad_3d () {
 	openscad "${_S_ARGS[@]}" --view=axes,scales --projection=ortho --camera=0,0,0,0,90,0,0 --viewall -o src/cad-cam/dst/${_BASENAME}-bottom.png $_RUN_FILE
 }
 
-_document_separate () {
-	_DOC=$(echo "$1" | cut -d ' ' -f 1)
-	_BASENAME=$(basename $_DOC .pdf)
-	_BOUNDS=$(echo "$1" | cut -d ' ' -f 2)
-	_FIRST=$(echo "$_BOUNDS" | cut -d ',' -f 1)
-	_LAST=$(echo "$_BOUNDS" | cut -d ',' -f 2)
-	pdfseparate -f $_FIRST -l $_LAST ${_DOC} src/doc/dst/${_BASENAME}_p${_FIRST}-${_LAST}.pdf
-}
-
 _document_convert () {
 	_IMG=$1
 	_BASENAME=$(basename $_IMG .pdf)
@@ -85,6 +76,23 @@ _document_convert () {
 	magick convert -density 288 ${_IMG} src/doc/dst/${_BASENAME}.png
 	#magick convert -density 288 ${_IMG} -resize 25% src/doc/dst/${_BASENAME}.png
 	echo "INFO: OUTP: src/doc/dst/${_BASENAME}.png"
+}
+
+_document_portrait_stitch () {
+	_DOC="$1"
+	_BASENAME=$(basename $_DOC .pdf)
+	_OUTFILE="src/doc/dst/${_BASENAME}_lanscape.pdf"
+	pdfjam --nup 2x1 --landscape  --picturecommand '\put(396,0){\line(0,1){620}}' "$_DOC" '{},1-last' -o "$_OUTFILE"
+	echo "INFO: OUTP: $_OUTFILE"
+}
+
+_document_separate () {
+	_DOC=$(echo "$1" | cut -d ' ' -f 1)
+	_BASENAME=$(basename $_DOC .pdf)
+	_BOUNDS=$(echo "$1" | cut -d ' ' -f 2)
+	_FIRST=$(echo "$_BOUNDS" | cut -d ',' -f 1)
+	_LAST=$(echo "$_BOUNDS" | cut -d ',' -f 2)
+	pdfseparate -f $_FIRST -l $_LAST ${_DOC} src/doc/dst/${_BASENAME}_p${_FIRST}-${_LAST}.pdf
 }
 
 _git_ls () { git ls-files; }

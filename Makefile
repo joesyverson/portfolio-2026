@@ -27,6 +27,9 @@ default:
 document-separate:
 	./Make.sh _document_separate $(T) $(D)
 
+document-portrait-stitch:
+	./Make.sh _document_portrait_stitch $(T)
+
 document-convert:
 	./Make.sh _document_convert $(T)
 

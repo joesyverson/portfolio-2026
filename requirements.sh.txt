@@ -2,6 +2,7 @@ biber
 f3d
 ffmpeg
 freecad
+gimp
 imagemagick
 inkscape
 jupyter-notebook
