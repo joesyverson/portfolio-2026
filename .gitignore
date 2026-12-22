@@ -24,9 +24,6 @@ src/dcim/**
 !src/dcim/**/
 !src/dcim/**/.gitkeep
 
-src/notes/**
-!src/notes/**/
-!src/notes/**/.gitkeep
 
 src/doc/**
 !src/doc/**/
@@ -46,6 +43,10 @@ src/web/**
 
 tmp/*
 !tmp/.gitkeep
+
+util/notes/**
+!util/notes/**/
+!util/notes/**/.gitkeep
 
 util/obsidian-parser/log/*
 !util/obsidian-parser/log/.gitkeep

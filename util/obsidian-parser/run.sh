@@ -2,13 +2,16 @@
 
 _DATE=$(date '+%Y-%m-%d-%H-%S')
 pushd ${HOME}/Documents/obsidian/notes/ > /dev/null
-#echo $OLDPWD
+
 ls -1 | while read -r L; do
-	# logic to look for MY-ART tag
+	# confirm MY-ART tag is not in use
 	if ! grep 'MY-ART' "$L" > /dev/null; then
-		${OLDPWD}/parse.py "$L" && echo
+		_OUT=$(${OLDPWD}/parse.py "$L")
+		if [ ! -z "$_OUT" ]; then echo "$_OUT"; fi
 	fi
-	sleep 0.1
-done | tee ${OLDPWD}/log/${_DATE}.log
+done | tee ${OLDPWD}/tmp/${_DATE}.log
+
+sed '/^$/d' ${OLDPWD}/tmp/${_DATE}.log ${OLDPWD}/log/${_DATE}.log
+
 popd
 

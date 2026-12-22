@@ -61,6 +61,7 @@ help:
 	@echo "   render-template S=source/template T=target/output/file D='Text data to render'    Interpolate text data into template"
 	@echo "   render-template-tex T=target/output/file dc=documentClass tt=title                Interpolate variable props into new TeX"
 	@echo "   render-template-tex-subfile T=target/output/file D='Parent TeX document path'     Interpolate main TeX document path into subfile"
+	@echo "   url-to-qr T=url                                                                   Create QR image PNG"
 	@echo ""
 	@echo " EXAMPLES"
 	@echo "   make compile-scad-3d T=src/cad/exp-01-staircase.scad D=src/cad/cnf/exp-01-staircase.cnf"

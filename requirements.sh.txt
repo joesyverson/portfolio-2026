@@ -5,6 +5,7 @@ freecad
 imagemagick
 inkscape
 jupyter-notebook
+obsidian
 openscad
 prusa-slicer
 python-virtualenv

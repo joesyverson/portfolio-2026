@@ -49,10 +49,10 @@ if __name__ == "__main__":
     art_present = md_reader.content_present("My Art")
     practical_tips = md_reader.content_present("Personal, Professional, Practical")
     if art_present and practical_tips:
-        print("ART:",fname)
+        print(" ART:",fname)
         print("TIPS:",fname)
     elif art_present:
-        print("ART:",fname)
+        print(" ART:",fname)
     elif practical_tips:
         print("TIPS:",fname)
     else:
