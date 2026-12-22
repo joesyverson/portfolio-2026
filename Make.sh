@@ -78,6 +78,14 @@ _document_convert () {
 	echo "INFO: OUTP: src/doc/dst/${_BASENAME}.png"
 }
 
+_document_git_log () {
+	_OUTFILE=tmp/git-log_live.tex
+	#git log --pretty=format:"\texttt{%h} & %ad & \detokenize{%s} \\\\" --date=short | sed 's/%/\\%/g' > $_OUTFILE
+	git log --pretty=format:"%h & %ad & \detokenize{%s} \\\\" --date=short | sed 's/%/\\%/g' > $_OUTFILE
+	echo >> $_OUTFILE
+	echo "INFO: OUTP: $_OUTFILE"
+}
+
 _document_portrait_stitch () {
 	_DOC="$1"
 	_BASENAME=$(basename $_DOC .pdf)

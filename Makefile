@@ -24,14 +24,18 @@ compile-typst:
 default:
 	echo $(X)
 
-document-separate:
-	./Make.sh _document_separate $(T) $(D)
+document-git-log:
+	./Make.sh _document_git_log
+
+document-convert:
+	./Make.sh _document_convert $(T)
 
 document-portrait-stitch:
 	./Make.sh _document_portrait_stitch $(T)
 
-document-convert:
-	./Make.sh _document_convert $(T)
+document-separate:
+	./Make.sh _document_separate $(T) $(D)
+
 
 git-ls:
 	./Make.sh _git_ls
