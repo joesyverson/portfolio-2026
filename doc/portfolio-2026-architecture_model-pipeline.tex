@@ -1,0 +1,144 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+\begin{figure}[ht]
+	\centering
+	\subcaptionbox{Back}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-back.png}} \hfill
+	\subcaptionbox{Bottom}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-bottom.png}} \hfill
+	\subcaptionbox{Front}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-front.png}} \hfill
+	\subcaptionbox{Left}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-left.png}} \hfill
+	\subcaptionbox{Right}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-right.png}} \hfill
+	\subcaptionbox{Top}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-top.png}} \hfill
+	\subcaptionbox{Thirty}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-triquart-30.png}} \hfill
+	\subcaptionbox{Forty-five}{\includegraphics[width=0.11\textwidth]{src/cad-cam/dst/exp-01-staircase-triquart-45.png}} \hfill
+
+	\caption{Automatically generated views from Open SCAD Experiment One (staircase). \hyperref[log:cv]{Nov} 2025}
+\end{figure}
+
+\vspace*{\fill}
+\begin{figure}[h]
+\begin{lstlisting}[numbers=left,basicstyle=\ttfamily\small,frame=single]
+// BODY
+
+view = is_undef(view) ? "3d" : view;
+start = is_undef(start) ? 0 : start;
+step = is_undef(step) ? 1 : step;
+end = is_undef(end) ? 25 : end;
+
+mode = view;
+
+echo(mode=mode,view=view,start=start,step=step,end=end);
+
+// SOUL
+module stairway(start,step,end) {
+    for (i=[start:step:end]) {
+        translate([0,i,0]) cube([5,1,i]);
+    }
+}
+
+// RUN
+
+if (mode == "3d") {
+    stairway(start,step,end);
+} else {
+    // finish projection logic!
+    projection(cut = false) rotate([90, 0, 0]) stairway(start,step,end);
+}
+\end{lstlisting}
+\caption{A parametrically modulated loop generates the form}
+\end{figure}
+\vspace*{\fill}
+
+\clearpage
+
+\vspace*{\fill}
+\begin{figure}[H]\label{model:diagram}
+\centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\small}]
+	\matrix (m) [matrix of nodes, row sep=5pt, column sep=15pt, nodes={anchor=west, inner sep=2pt}] {
+		%header
+		\rmfamily\textit{Input} & \rmfamily\textit{Function} & \rmfamily\textit{Dependency} & \rmfamily\textit{Output} \\
+
+		       &                   &               & \\
+		config &                   & prusa-slicer  & GCode \\
+		       & compile\_scad\_3d &               &  \\
+		       &                   &               &  STL \\
+		SCAD   &                   & openscad      &  \\
+		       &                   &               &  back.PNG \\
+		       &                   &               &  bottom.PNG \\
+		       &                   &               &  forty-five.PNG \\
+		       &                   &               &  front.PNG \\
+		       &                   &               &  left.PNG \\
+		       &                   &               &  right.PNG \\
+		       &                   &               &  thirty.PNG \\
+		       &                   &               &  top.PNG \\
+	};
+
+
+	% input-func
+	\draw[->] (m-3-1) to[out=0, out looseness=0.5, in=180] (m-4-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-4-2);
+	% func-dep
+	\draw[->] (m-4-2) to[out=0, out looseness=0.5, in=180] (m-3-3);
+	\draw[->] (m-4-2) to[out=0, out looseness=0.5, in=180] (m-6-3);
+	% png
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-5-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] node[above] {1} (m-7-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-8-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-9-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-10-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-11-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-12-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-13-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-14-4);
+	% prusa
+	\draw[->] (m-5-4) to[out=90, out looseness=0.5, in=270] (m-3-3);
+	\draw[->] (m-5-4) to[out=90, out looseness=0.5, in=270] (m-3-3);
+	\draw[->] (m-3-3) to[out=0, out looseness=0.5, in=180] node[above] {2} (m-3-4);
+
+\end{tikzpicture}
+%\newline
+	\caption{Pipeline. Two inputs, one function, two dependencies, nine primary outputs (STL, PNG), one secondary output (G-code)}
+\end{figure}
+\vspace*{\fill}
+
+
+\vspace*{\fill}
+\begin{figure}[ht]
+	\centering
+	\subcaptionbox{Manual}{\includegraphics[width=0.7\textwidth]{src/cad-cam/dst/exp-01-staircase_custom.png}} \hfill
+
+	\caption{Manualy generated view from OpenSCAD console}
+\end{figure}
+\vspace*{\fill}
+
+
+\clearpage
+
+\begin{figure}[p]
+%	\centering
+	\subcaptionbox{End loop at 5 steps}{\includegraphics[width=0.1\textwidth]{src/cad-cam/dst/exp-01-staircase_custom-right-end5.png}} \hfill
+	\subcaptionbox{End loop at 10 steps}{\includegraphics[width=0.2\textwidth]{src/cad-cam/dst/exp-01-staircase_custom-right-end10.png}} \hfill
+	\subcaptionbox{End loop at 25 steps}{\includegraphics[width=0.5\textwidth]{src/cad-cam/dst/exp-01-staircase_custom-right-end25.png}} \hfill
+	\caption{Parametric shifts. \hyperref[log:cv]{Nov 2025}}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[p]
+	\ttfamily
+	exp-01-staircase.cnf~
+	\begin{tabular}{|p{3cm}|p{3cm}|p{3cm}}
+	 view="3d" &  view="3d" & view="3d" \\
+	 start=0   &  start=0   & start=0   \\
+	 step=1    &  step=1    & step=1    \\
+	 end=5     &  end=10    & end=25    \\
+		   &            &           \\
+	 (a)       & (b)        & (c) 
+	\end{tabular}
+	\caption{Configuration file variations respective to figure left}
+\end{figure}
+
+
+\end{document}
+

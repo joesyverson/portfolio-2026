@@ -1,0 +1,94 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+Function \texttt{image\_process\_batch} takes a filename pattern for raw images in (in \texttt{src/dcim/}) and a processing configuration profile (in \texttt{src/dcim/cnf/}), processing all raw images matching the pattern using the profile configuration.
+
+\vspace*{\fill}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\small}]
+	\matrix (m) [matrix of nodes, row sep=5pt, column sep=15pt, nodes={anchor=west, inner sep=2pt}] {
+
+		\textrm{\textit{Parameter A}}		& & & \textrm{\textit{~~~~~~Parameter B}} \\
+				& & & \\
+				& Match-a & \textcolor{JungleGreen}{\textbf{JPEG-a}} & \\
+				& Match-b & \textcolor{JungleGreen}{\textbf{JPEG-b}} & \\
+		                & Match-c & \textcolor{JungleGreen}{\textbf{JPEG-c}} & \\
+		RegEx pattern~  & Match-d & \textcolor{JungleGreen}{\textbf{JPEG-d}} & ~Processing profile \\
+		                & Match-e & \textcolor{JungleGreen}{\textbf{JPEG-e}} & \\
+		                & Match-f & \textcolor{JungleGreen}{\textbf{JPEG-f}} & \\
+		                & Match-g & \textcolor{JungleGreen}{\textbf{JPEG-g}} & \\
+	};
+
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-3-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-4-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-5-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-6-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-7-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-8-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-9-2);
+
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-3-3);
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-4-3);
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-5-3);
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-6-3);
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-7-3);
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-8-3);
+	\draw[->] (m-6-4) to[out=180, out looseness=0.5, in=0] (m-9-3);
+
+	\draw[->] (m-3-2) to[out=0, out looseness=0.5, in=180] (m-3-3);
+	\draw[->] (m-4-2) to[out=0, out looseness=0.5, in=180] (m-4-3);
+	\draw[->] (m-5-2) to[out=0, out looseness=0.5, in=180] (m-5-3);
+	\draw[->] (m-6-2) to[out=0, out looseness=0.5, in=180] (m-6-3);
+	\draw[->] (m-7-2) to[out=0, out looseness=0.5, in=180] (m-7-3);
+	\draw[->] (m-8-2) to[out=0, out looseness=0.5, in=180] (m-8-3);
+	\draw[->] (m-9-2) to[out=0, out looseness=0.5, in=180] (m-9-3);
+\end{tikzpicture}
+\caption{Filename match to corresponding JPEG output. An abstraction of the process that produced the images in tableau right.}
+\end{figure}
+\vspace*{\fill}
+
+% $ make image-process-profile-batch T="'src/dcim/japan-2023-10_fukuchin-cemetery-shoot-2_11*.CR3'" C=src/dcim/cnf/japan-2023-10_fukuchin-cemetery-shoot-2_uniprofile.CR3.pp3 D=50
+%The pattern passed: \texttt{src/dcim/japan-2023-10\_fukuchin-cemetery-shoot-2\_11*.CR3}. The matching files and corresponding label in the tableau:
+
+%\vspace{\baselineskip}
+\vspace*{\fill}
+\begin{figure}[h]
+\ttfamily\small
+\centering
+\begin{tabular}{cc}
+	\textrm{\textit{Match}} & \textrm{\textit{Tableau Label}} \\
+	      & \\
+
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1115.CR3 & (\textrm{\textbf{d}}) \\
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1120.CR3 & (\textrm{\textbf{g}}) \\
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1127.CR3 & (\textrm{\textbf{e}}) \\
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1129.CR3 & (\textrm{\textbf{c}}) \\
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1145.CR3 & (\textrm{\textbf{f}}) \\
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1147.CR3 & (\textrm{\textbf{b}}) \\
+	japan-2023-10\_fukuchin-cemetery-shoot-2\_1153.CR3 & (\textrm{\textbf{a}}) \\
+
+\end{tabular}
+\caption{Files matching the pattern \texttt{\upshape{src/dcim/japan-2023-10\_fukuchin-cemetery-shoot-2\_11*.CR3}} and corresponding label in the tableau right. Critical functionality achieved \hyperref[log:cv]{Nov 2026}}
+\end{figure}
+\vspace*{\fill}
+
+\clearpage
+
+\begin{figure}[h]
+	\centering
+	\renewcommand{\arraystretch}{5.0}
+	\begin{tabular}{ccc}
+			\multicolumn{3}{c}{\subcaptionbox{2:3}{\includegraphics[width=.81\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1153_profile_p30.jpg}}} \\
+			\subcaptionbox{16:9}{\includegraphics[width=0.25\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1147_profile_p30.jpg}} &
+			\subcaptionbox{16:9}{\includegraphics[width=0.25\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1129_profile_p30.jpg}} &
+			\subcaptionbox{16:9}{\includegraphics[width=0.25\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1115_profile_p30.jpg}} \\
+			\subcaptionbox{2:3}{\includegraphics[width=0.25\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1127_profile_p30.jpg}} &
+			\subcaptionbox{2:3}{\includegraphics[width=0.25\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1145_profile_p30.jpg}} &
+			\subcaptionbox{2:3}{\includegraphics[width=0.25\textwidth]{src/dcim/dst/japan-2023-10_fukuchin-cemetery-shoot-2_1120_profile_p30.jpg}} \\
+	\end{tabular}
+	\caption{Views of Okunoin Cemetery. Mount Koya, Japan, \hyperref[log:cv]{Oct 2024}. Processed at once with a single profile. Shot with Canon EOS R100 24mpx digital camera}
+\end{figure}
+
+\end{document}
+

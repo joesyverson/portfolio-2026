@@ -1,0 +1,133 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+
+%\newgeometry{left=0.25in,bottom=0.75in,top=0.75in}
+\vspace*{\fill}
+\begin{figure}[H]\hspace{-0.75in}
+	\begin{tikzpicture}[every node/.style={font=\ttfamily\small}]
+		\matrix (m) [matrix of nodes, row sep=4pt, column sep=2cm, nodes={anchor=west, inner sep=2pt}] {
+		\textit{\textrm{Function}}                                                        & \textit{\textrm{Data}} \\ % 1
+		                                                                                  &                      \\ % 2
+		\textbf{Makefile}                                                                 & .git/                \\ % 3 
+		                                                                                  & .gitignore           \\ % 4 
+		\textbf{Make.sh}                                                                  & log/                 \\ % 5 
+		$f$01~~~back-up-src                                                               & requirements.sh.txt  \\ % 6  
+		$f$03~~~\hyperref[reproduction:compiler:model]{compile-scad-3d}                   & requirements.py.txt  \\ % 7 
+		$f$02~~~\hyperref[reproduction:compliler:text]{compile-tex}                       & src/                 \\ % 8  
+		$f$04~~~compile-typst                                                             & ~~~\textbf{blob/}    \\ % 9 
+		$f$05~~~document-convert                                                          & ~~~~~~dst/           \\ % 10 
+		$f$06~~~document-separate                                                         & ~~~\textbf{cad-cam/} \\ % 11 
+		$f$07~~~git-ls                                                                    & ~~~~~~dst/           \\ % 12 
+		$f$08~~~git-sync-ignore                                                           & ~~~\textbf{dcim/}    \\ % 13 
+		$f$09~~~\hyperref[reproduction:menu]{help}                                        & ~~~~~~dst/           \\ % 14 
+		$f$10~~~image-convert                                                             & ~~~\textbf{doc/}     \\ % 15 
+		$f$11~~~image-process-autoproof                                                   & ~~~~~~dst/           \\ % 16 
+		$f$12~~~image-process-profile                                                     & ~~~\textbf{raster/}  \\ % 17 
+		$f$13~~~\hyperref[reproduction:processor:batch]{image-process-profile-batch}      & ~~~~~~dst/           \\ % 18 
+		$f$14~~~image-process-rawproof                                                    & ~~~\textbf{vectors/} \\ % 19 
+		$f$15~~~image-process-sidecar                                                     & ~~~~~~dst/           \\ % 20 
+		$f$16~~~\hyperref[reproduction:processor:suite]{image-process-suite}              & ~~~\textbf{web/}     \\ % 21 
+		$f$17~~~image-shrink                                                              & ~~~~~~dst/           \\ % 22 
+		$f$18~~~install-deps                                                              & \textbf{util/}       \\ % 23 
+		$f$19~~~\hyperref[process:documentation:search]{obsidian-parser}                  & ~~~obsidian-parser/  \\ % 24 
+		$f$20~~~render-template                                                           & ~~~tmpl/             \\ % 25 
+		$f$21~~~\hyperref[reproduction:compliler:text]{render-template-tex}               & venv/                \\ % 26 
+		$f$22~~~render-template-tex-subfile                                               &                      \\ % 27 
+		$f$23~~~\hyperref[contact]{url-to-qr}                                             &                      \\ % 28 
+		};
+
+		% L4
+		\draw[->] (m-3-2) to[out=0, looseness=4, in=0] (m-4-2);
+		\draw[->] (m-9-2) to[out=0, looseness=4, in=0] (m-10-2);
+		\draw[->] (m-11-2) to[out=0, looseness=4, in=0] (m-12-2);
+		\draw[->] (m-13-2) to[out=0, looseness=4, in=0] (m-14-2);
+		\draw[->] (m-15-2) to[out=0, looseness=4, in=0] (m-16-2);
+		\draw[->] (m-17-2) to[out=0, looseness=4, in=0] (m-18-2);
+		\draw[->] (m-19-2) to[out=0, looseness=4, in=0] (m-20-2);
+		\draw[->] (m-21-2) to[out=0, looseness=4, in=0] (m-22-2);
+		%\draw[->] (m-24-2) to[out=0, out distance=3cm, looseness=1, in=0, in distance=5cm] (m-15-2);
+		% obsid-venv-doc,log
+		\draw[-] (m-24-2) to[out=0, out distance=3cm, looseness=1, in=0, in distance=5cm] (m-26-2);
+		\draw[->] (m-26-2) to[out=0, out distance=7cm, looseness=3, in=0, in distance=8cm] (m-5-2);
+		\draw[->] (m-25-2) to[out=0, out distance=5cm, looseness=1, in=0, in distance=5cm] (m-15-2);
+
+		% L3
+		% scad-cad
+		\draw[->] (m-7-1) to[out=0, in=180] (m-11-2);
+		% tex-doc
+		\draw[->] (m-8-1) to[out=0, out distance=3cm, in=180] (m-15-2) ;
+		% typ-doc
+		\draw[->] (m-9-1) to[out=0, in=180]  (m-15-2);
+		% conv-doc
+		\draw[->] (m-10-1) to[out=0, out distance=1cm, in=180] (m-15-2);
+		% sep-doc
+		\draw[->] (m-11-1) to[out=0, out distance=1cm, in=180] (m-15-2);
+		% sep-doc
+		\draw[->] (m-12-1) to[out=0, out looseness=1.0, out distance=5cm, in=180] (m-3-2);
+		% git
+		\draw[->] (m-13-1) to[out=0, out looseness=1.0, out distance=4cm, in=180] (m-3-2);
+		\draw[->] (m-14-1) to[loop right] ();
+		% img-dcim
+		\draw[->] (m-15-1) to[out=0, out distance=4cm, out looseness=1.0, in=180, in distance=3cm] (m-13-2);
+		\draw[->] (m-16-1) to[out=0, out distance=2cm, in=180, in looseness=2.0]  (m-13-2);
+		\draw[->] (m-17-1) to[out=0, out distance=3cm, in=180, in looseness=1.5] (m-13-2);
+		\draw[->] (m-18-1) to[out=0, out distance=2cm, in=180, in looseness=1.5] (m-13-2);
+		\draw[->] (m-19-1) to[out=0, out distance=3cm, in=180, in looseness=1.25] (m-13-2);
+		\draw[->] (m-20-1) to[out=0, out distance=4cm, in=180, in distance=2.2cm] (m-13-2);
+		% img-proc
+		\draw[->] (m-21-1) to[out=0, out distance=5cm, in=0] (m-16-1);
+		\draw[->] (m-21-1) to[out=0, out distance=4cm, in=0] (m-17-1);
+		\draw[->] (m-21-1) to[out=0, out distance=3cm, in=0] (m-19-1);
+		\draw[->] (m-21-1) to[out=0, out distance=2cm, in=0] (m-20-1);
+		%\draw[->] (m-21-1) to[out=0, out distance=5cm, in=180] (m-13-2);
+		\draw[->] (m-22-1) to[out=0, out looseness=1.0, out distance=7cm, in=180, in distance=2cm] (m-13-2);
+		% install-req
+		\draw[->] (m-23-1) to[out=0, out looseness=1.0, out distance=5cm, in=180] (m-6-2);
+		\draw[->] (m-23-1) to[out=0, out looseness=1.0, out distance=5cm, in=180] (m-7-2);
+		% obsidian
+		\draw[->] (m-24-1) to[out=0, in=180] (m-24-2);
+		% render-tmpl
+		\draw[->] (m-25-1) to[out=0, in=180] (m-25-2);
+		\draw[->] (m-26-1) to[out=0, in=180] (m-25-2);
+		\draw[->] (m-27-1) to[out=0, looseness=1.0, in=180, in distance=1.5cm] (m-25-2);
+		% url-blob
+		\draw[->] (m-28-1) to[out=0, looseness=4.0, out distance=9.5cm, in distance=4cm, in=180] (m-9-2);
+
+		% L2
+		\draw[->] (m-5-1) to[out=180, in=180] (m-6-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-7-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-8-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-9-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-10-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-11-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-12-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-13-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-14-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-15-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-16-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-17-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-18-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-19-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-20-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-21-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-22-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-23-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-24-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-25-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-26-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-27-1);
+		\draw[->] (m-5-1) to[out=180, in=180] (m-28-1);
+		
+		% L1
+		% make-make
+		\draw[->] (m-3-1) to[out=270, out looseness=0.5, in=90] (m-5-1); 
+	\end{tikzpicture}
+	\newline
+	\caption{Internal data flow for media functions as of \textup{12 Dec 2026.} Key functions link to displays of pertinent output.}
+\end{figure}
+\vspace*{\fill}
+\restoregeometry
+
+\end{document}
+

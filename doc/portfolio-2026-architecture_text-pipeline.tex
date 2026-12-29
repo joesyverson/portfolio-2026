@@ -1,0 +1,152 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+\noindent Using the Python templater "Jinja", the rendering functions generate viable \TeX\ documents from which the compiler functions generate a PDF document. 
+
+\vspace{\baselineskip}
+\begin{figure}[h]
+	\ttfamily
+	\setlength{\tabcolsep}{12pt}
+	\begin{tabular}{p{2cm}p{5cm}p{5cm}}
+		Extension & Description & Examples \\
+		\addlinespace[1ex]
+		\midrule
+		\addlinespace[1ex]
+		{\bfseries\textcolor{BlueViolet!50}{.j2}} & For dynamic content interpolation of Python-Jinja templates. & .j2 \\
+		\addlinespace[2ex]
+		{\bfseries\textcolor{orange}{.tex}} & For the \LaTeX\ typesetting engine & .tex \\
+		\addlinespace[2ex]
+		{\bfseries\textcolor{JungleGreen}{.ex}} & Generic extension for any of various media files in the src/dst directories & .jpeg, .pdf, .stl, .svg, etcetera \\
+	\end{tabular}
+	\caption{Color indications for extensions in the following figures}
+\end{figure}
+
+\vspace{\baselineskip}
+\noindent A main document has many sub documents. A sub document has one main document. 
+
+\vspace{\baselineskip}
+\begin{figure}[h]
+\begin{forest}
+	forked edges,
+	grow'=east,
+	s sep=4pt,
+	l sep=12pt,
+	for tree={draw=none, edge={thick, rounded corners},
+	font={\ttfamily\normalsize},
+	where level=1{text=BlueViolet!50}{},
+	where level=2{text=orange}{}
+	}
+	[$f^{1}$ renderer
+		[main.j2
+			[main.tex]
+		]
+		[sub.j2
+			[sub.tex]
+			[sub.tex]
+		]
+]
+\end{forest}
+\caption{Input-ouput of document render functions.}
+\end{figure}
+
+%\bigskip
+
+\vspace{\baselineskip}
+\noindent A sub document has many source files. Each source file has many subdocuments.
+
+\vspace{\baselineskip}
+\begin{figure}[h]
+\begin{forest}
+	forked edges,
+	grow'=east,
+	s sep=4pt,
+	l sep=12pt,
+	for tree={
+		draw=none,
+		edge={thick, rounded corners},
+		font={\ttfamily\normalsize},
+		where level=1{text=orange}{},
+		where level=2{text=orange}{},
+		where level=3{text=JungleGreen}{}
+	}
+	[$f^{2}$ compiler
+		[main.tex
+			[sub.tex
+				[src/asset.ex]
+				[src/asset.ex]
+			]
+			[sub.tex
+				[src/asset.ex]
+				[src/asset.ex]
+			]
+		]
+	]
+\end{forest}
+\caption{Input-ouput of document compiler functions.}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[h]
+\begin{lstlisting}[basicstyle=\ttfamily\tiny, frame=single]
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\small}]
+	\matrix (m) [matrix of nodes, row sep=5pt, column sep=15pt, nodes={anchor=west, inner sep=2pt}] {
+		%header
+		\rmfamily\textit{Input} & \rmfamily\textit{Function} & \rmfamily\textit{Dependency} & \rmfamily\textit{Output} \\
+
+		       &                   &               & \\
+		config &                   & prusa-slicer  & GCode \\
+		       & compile\_scad\_3d &               &  \\
+		       &                   &               &  STL \\
+		SCAD   &                   & openscad      &  \\
+		       &                   &               &  back.PNG \\
+		       &                   &               &  bottom.PNG \\
+		       &                   &               &  forty-five.PNG \\
+		       &                   &               &  front.PNG \\
+		       &                   &               &  left.PNG \\
+		       &                   &               &  right.PNG \\
+		       &                   &               &  thirty.PNG \\
+		       &                   &               &  top.PNG \\
+	};
+
+
+	% input-func
+	\draw[->] (m-3-1) to[out=0, out looseness=0.5, in=180] (m-4-2);
+	\draw[->] (m-6-1) to[out=0, out looseness=0.5, in=180] (m-4-2);
+	% func-dep
+	\draw[->] (m-4-2) to[out=0, out looseness=0.5, in=180] (m-3-3);
+	\draw[->] (m-4-2) to[out=0, out looseness=0.5, in=180] (m-6-3);
+	% png
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-5-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] node[above] {1} (m-7-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-8-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-9-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-10-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-11-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-12-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-13-4);
+	\draw[->] (m-6-3) to[out=0, out looseness=0.5, in=180] (m-14-4);
+	% prusa
+	\draw[->] (m-5-4) to[out=90, out looseness=0.5, in=270] (m-3-3);
+	\draw[->] (m-5-4) to[out=90, out looseness=0.5, in=270] (m-3-3);
+	\draw[->] (m-3-3) to[out=0, out looseness=0.5, in=180] node[above] {2} (m-3-4);
+
+\end{tikzpicture}
+%\newline
+	\caption{Pipeline. Two inputs, one function, two dependencies, nine primary outputs (STL, PNG), one secondary output (G-code).}
+\end{figure}
+\end{lstlisting}
+\caption{Sample \TeX\ code for \hyperref[model:diagram]{figure} in upcoming section. \hyperref[log:cv]{Nov 2026}}
+\begin{center}
+	\includegraphics[width=0.45\textwidth]{src/dcim/dst/portfolio-2026-architecture_model-pipeline_p2-2.png}
+\end{center}
+%\subcaptionbox{Sample \TeX\ pipeline output.}{\includegraphics[width=0.2\textwidth]{src/doc/dst/portfolio-2026-architecture_model-pipeline_p2-2.png}} \hfill
+\end{figure}
+%\begin{figure}[h]
+
+%\end{figure}
+
+\end{document}
+

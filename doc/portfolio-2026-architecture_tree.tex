@@ -1,0 +1,114 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+%\textbf{Synopsis:} the following figure depicts the output of \texttt{tree} showing only root-level files and directories to the second child. One variable \texttt{<SRC\_MEDIA\_DIRECTORY>} is used to represent a redundant structure which will be addressed in the following figure. Subdirectories for standardized utilities such as Python and Git are excluded. 
+
+%\vspace*{\fill}
+\begin{figure}[h]
+\begin{minted}[linenos,fontsize=\footnotesize]{bash}
+.
+├── archive/
+├── cnf/
+│   └── .secret/
+├── dst/
+│   ├── pdf/
+│   │   ├── tex/
+│   │   └── typ/
+│   └── web/
+├── .git/
+├── log/
+├── Makefile
+├── Make.sh
+├── README.md
+├── requirements.py.txt
+├── requirements.sh.txt
+├── sandbox/
+│   └── portfolio-module-system/
+├── src
+│   └── <SRC_MEDIA_DIRECTORY>/
+│       └── dst/
+├── tmp/
+├── util/
+│   ├── api/
+│   ├── notes/
+│   │   ├── dst/
+│   │   ├── Pictures -> /home/joes/Pictures/
+│   │   └── res -> /home/joes/Documents/work/res/
+│   ├── obsidian-parser/
+│   │   ├── log/
+│   │   └── venv/
+│   └── tmpl/
+│       └── dst/
+└── venv/
+\end{minted}
+	\caption{The output of Linux utility \texttt{tree} provides and abridged view of project structure as of \textup{11 Dec 2026}. Variable \texttt{<SRC\_MEDIA\_DIRECTORY>} represents a growing number of media genre directories under directory \texttt{src/}, listed in figure right.}
+\end{figure}
+%\vspace*{\fill}
+
+\clearpage
+
+\subsection*{\hphantom{X}}
+%\subsubsection*{\hphantom{X}}
+\begin{figure}[th]
+	\ttfamily
+	\setlength{\tabcolsep}{12pt}
+	%\begin{tabular}{p{4cm}p{7cm}}
+	\begin{tabular}{p{.25\textwidth}p{.7\textwidth}}
+	%\begin{tabular}{ll}
+		File System Object & Description \\
+		\addlinespace[1ex]
+		\midrule
+		\addlinespace[1ex]
+
+		archive/ & Directory for the preservation of media files not invoked during asset preparation or compilation.\\
+		\addlinespace[1ex]
+		cnf/ & Global configuration files, including secrets. \\
+		\addlinespace[1ex]
+		dst/ & Location of final PDF and web outputs. Related functionality forthcoming. \\
+		\addlinespace[1ex]
+		\hyperref[log:git]{.git/} & Versions, versioning utilities and change log. \\
+		\addlinespace[1ex]
+		log/ & Log storage. \\
+		\addlinespace[1ex]
+		\hyperref[reproduction:plan]{Makefile} & Interface for the invocation of all features. \\
+		\addlinespace[1ex]
+		Make.sh & Logic for the execution of most features. \\
+		\addlinespace[1ex]
+		README.md & Documentation. \\
+		\addlinespace[1ex]
+		requirements.py.txt & Python data file for $f$\textit{install-deps} command. \\
+		\addlinespace[1ex]
+		requirements.sh.txt & Bash data file for $f$\textit{install-deps} command. \\
+		\addlinespace[1ex]
+		sandbox/ & Experiments and notes. \\
+		\addlinespace[1ex]
+		src/ & Parent directory to all media directories. \\
+		\addlinespace[1ex]
+		\hyperref[contact]{src/blob/} & Contains all encoded or binary outputs that are not meant for humans.\\
+		\addlinespace[1ex]
+		\hyperref[reproduction:compiler:model]{src/cad-cam/} & Contains all models including SCAD, CAM, STL, etc, and image outputs. \\
+		\addlinespace[1ex]
+		\hyperref[history:photo:ricoh]{src/dcim/} & Contains raw and processed image files. \\
+		\addlinespace[1ex]
+		\hyperref[title]{src/doc/} & Contains TEX, TYP markup and PDFs. \\
+		\addlinespace[1ex]
+		\hyperref[history:photo:instant]{src/raster/} & Contains raster image files and image outputs. \\
+		\addlinespace[1ex]
+		\hyperref[history:brand]{src/vectors/} & Contains vector graphics files and outputs. \\
+		\addlinespace[1ex]
+		src/web/ & Contains HTML markup (outputs generated live by web browser). \\
+		\addlinespace[1ex]
+		tmp/ & Temporary storage for execution logic. \\
+		\addlinespace[1ex]
+		util/ & Storage for complex code modules (usually Python) and data. \\
+		\addlinespace[1ex]
+		\hyperref[process:documentation:search]{util/obsidian-parser} & Python module for parsing notes. \\
+		\addlinespace[1ex]
+		\hyperref[process:documentation]{util/notes/} & File system links to notes related to this document and \hyperref[process:documentation:library]{image library}.
+
+	\end{tabular}
+	\caption{Files and directories referenced in this document. Linked objects lead to display of pertinent outputs.}
+\end{figure}
+
+\end{document}
+

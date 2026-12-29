@@ -24,10 +24,11 @@ src/dcim/**
 !src/dcim/**/
 !src/dcim/**/.gitkeep
 
+doc/build/
 
-src/doc/**
-!src/doc/**/
-!src/doc/**/.gitkeep
+#doc/**
+#!doc/**/
+#!doc/**/.gitkeep
 
 src/raster/**
 !src/raster/**/

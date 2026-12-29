@@ -1,0 +1,271 @@
+\documentclass[twoside]{article}
+
+\title{Portfolio}
+\author{Joseph Syverson}
+
+\usepackage[utf8]{inputenc}
+\usepackage[heightrounded,bottom=1in,top=1in,left=1in,right=1in]{geometry}
+\usepackage{cfr-lm}
+\usepackage{blindtext}
+\usepackage{textcase}
+\usepackage{pangram}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm}
+
+% ---------------- new pkgs
+\usepackage{venndiagram}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz,pgfplots}
+	\usetikzlibrary{graphs,positioning,matrix}
+\usepackage[edges]{forest}
+
+% order matters -------------------------------------------
+\usepackage{caption}
+	\captionsetup{
+	  font={footnotesize},       % font size + style
+	  labelfont={bf},     % "Figure N:" part
+	  textfont={sl},          % caption text only
+	  labelsep=period,        % space/period/colon/none
+	  justification=centering,
+	  position=bottom,
+	  width=0.7\textwidth,
+	}
+\usepackage{subcaption}
+\usepackage{footnote}
+	%\makesavenoteenv{figure}
+	%\makesavenoteenv{subfigure}
+% order matters -------------------------------------------
+
+\usepackage{titling}
+\usepackage{multicol}
+\usepackage{multirow}
+% replacement for tabular -- not done yet. good for merging cells and rows, but not yet entirely eliminating tabular speed, ease, efficiency
+\usepackage{tabularray}
+\usepackage[export]{adjustbox}
+
+
+% Enables >{\bfseries} column modifiers
+\usepackage{array}    
+% Clean horizontal rules
+\usepackage{booktabs} 
+% For \thead header styling
+\usepackage{makecell} 
+\renewcommand\theadfont{\bfseries}
+
+\usepackage{pmboxdraw}
+\usepackage{newunicodechar}
+	\newunicodechar{├}{\textSFviii}
+	\newunicodechar{└}{\textSFii}
+	\newunicodechar{─}{\textSFx}
+	\newunicodechar{│}{\textSFxi}
+\usepackage{minted}
+
+% ----------------
+
+\usepackage{graphicx,float}
+	\graphicspath{{./}}
+\usepackage{wrapfig}
+\usepackage[backend=biber]{biblatex}
+	\addbibresource{doc/logo.bib}
+\usepackage{listings}
+	\lstset{basicstyle=\ttfamily}
+
+
+\usepackage[bottom]{footmisc}
+\usepackage[calc,english,showdow]{datetime2}
+	\DTMsavenow{now}
+	\date{\normalsize{
+		\DTMshortweekdayname{\DTMfetchdow{now}}
+		\number\DTMfetchday{now} \space
+		\DTMshortmonthname{\DTMfetchmonth{now}}
+		\number\DTMfetchyear{now}
+	}}
+\usepackage{fancyhdr}
+	\fancyhf{}
+	% assign subsection to header and wipe subsection number
+	\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+	\renewcommand{\subsectionmark}[1]{\markboth{#1}{}}
+	\fancyhead[C]{\MakeTextLowercase{\textsc{\footnotesize{\color{black}{\leftmark}}}}}
+	\fancyfoot[C]{\textsc{\footnotesize{\color{black}{joseph syverson}}}}
+	\fancyfoot[RO]{\footnotesize\hyperref[toc]{Contents} | {\color{black}{\textl{\thepage}}}}
+	\fancyfoot[LE]{\footnotesize{\color{black}{\textl{\thepage}}} | \hyperref[toc]{Contents}}
+	\renewcommand{\headrulewidth}{0.00pt}
+	\pagestyle{fancy}
+\usepackage{subfiles}
+\usepackage[colorlinks=true,linkcolor=red,urlcolor=blue,citecolor=red]{hyperref}
+
+\setcounter{tocdepth}{3}
+\titlelabel{\makebox[0pt][r]{\thetitle\hspace{1em}}}
+
+\listfiles
+\begin{document}
+\begin{titlepage}\label{title}
+	\maketitle
+	\thispagestyle{empty}
+\end{titlepage}
+
+\setcounter{page}{2}
+\thispagestyle{empty}
+\null
+\clearpage
+
+% eliminate if menu section proves sufficient
+\phantomsection
+\label{toc}
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\subfile{doc/portfolio-2026-architecture_personal-statement.tex}
+%\clearpage
+
+% ------------------------------
+
+
+\section{Reproduction}
+
+\subsection{Menu}\label{reproduction:menu}
+\subfile{doc/portfolio-2026-architecture_menu.tex}
+\clearpage
+
+\subsection{Data Flow Plan}\label{reproduction:plan}
+\subfile{doc/portfolio-2026-architecture_plan.tex}
+\clearpage
+
+
+
+\subsection{Processor}\label{reproduction:processor}
+\subsubsection{Proof Suite}\label{reproduction:processor:suite}
+\subfile{doc/portfolio-2026-architecture_processor-suite.tex}
+\clearpage
+\subsubsection{Batch Processing}\label{reproduction:processor:batch}
+\subfile{doc/portfolio-2026-architecture_processor-batch.tex}
+\clearpage
+
+\subsection{Compiler}
+\subsubsection{Text Pipeline}\label{reproduction:compliler:text}
+\subfile{doc/portfolio-2026-architecture_text-pipeline.tex}
+\clearpage
+
+\subsubsection{Model Pipeline}\label{reproduction:compiler:model}
+\subfile{doc/portfolio-2026-architecture_model-pipeline.tex}
+\clearpage
+
+
+% ------------------------------
+
+% NO SUCH WORK EXISTS -- ADD IF THERE IS TIME, BEING SELECTIVE
+%\section{Preproduction}
+% move drawing night here -- a better version of it, if you get to this
+%\null
+%\clearpage
+%\null
+%\clearpage
+
+% ------------------------------
+
+\section{Process}\label{process}
+% DO NOT INCLUDE IF NOT DONE RIGHT
+%\subsection{Kit}
+%\subfile{doc/portfolio-2026-architecture_kit.tex}
+
+\subsection{Drawing}\label{process:drawing}
+% THE NARRATIVE OF YOUR RETURN TO ART -- METAPHYSICS, PLANS, SCRAP DRAWINGS, PROPER SKETCHBOOK
+
+\subsubsection{Renewed Development}\label{process:drawing:development}
+\subfile{doc/portfolio-2026-architecture_development.tex}
+\clearpage
+
+\subsubsection{Posinyms}\label{process:drawing:posinym}
+\subfile{doc/portfolio-2026-architecture_posinyms.tex}
+\clearpage
+
+\subsubsection{Life Drawing}\label{process:drawing:sketchbook}
+\subfile{doc/portfolio-2026-architecture_sketchbooks.tex}
+\clearpage
+
+\subsection{Documentation}\label{process:documentation}
+% ELIMINATE? or maybe add content and follow with clearpage 
+%\subfile{doc/portfolio-2026-architecture_documentation.tex}
+\subsubsection{Early Metaphysical Drawings}\label{process:documentation:metaphysics}
+\subfile{doc/portfolio-2026-architecture_metaphysics-history.tex}
+\clearpage
+\subsubsection{Router}\label{process:documentation:router}
+\subfile{doc/portfolio-2026-architecture_router.tex}
+\clearpage
+\subsubsection{Library}\label{process:documentation:library}
+\subfile{doc/portfolio-2026-architecture_library.tex}
+\clearpage
+\subsubsection{Search}\label{process:documentation:search}
+\subfile{doc/portfolio-2026-architecture_parser.tex}
+\clearpage
+
+%\subsection{Analytic of Representation}
+%\subfile{doc/portfolio-2026-architecture_representation-analysis.tex}
+%\clearpage
+
+% ------------------------------
+
+\section{History}\label{history}
+\subsection{Little Garbage People}\label{history:garbage}
+% consider documenting other existent stuff, especially titas
+% %%%%%%%% find a place for installation shot holding out little guy
+\subfile{doc/portfolio-2026-architecture_art.tex}
+\clearpage
+
+\subsection{Photography}\label{history:photo}
+\subsubsection{35mm}\label{history:photo:35}
+% consider modifying right page to multi contact strip -- WHAT CAMERA DID YOU USE?
+\subfile{doc/portfolio-2026-architecture_35mm.tex}
+\clearpage
+\subsubsection{Instant}\label{history:photo:instant}
+\subfile{doc/portfolio-2026-architecture_instant.tex}
+\clearpage
+\subsubsection{Ricoh}\label{history:photo:ricoh}
+\subfile{doc/portfolio-2026-architecture_ricoh.tex}
+\clearpage
+
+%\subsection{Publications}\label{history:public}
+%\subfile{doc/portfolio-2026-architecture_publications.tex}
+%\clearpage
+
+\subsection{Identity}\label{history:brand}
+% switch for real card scans -- BEWARE -- there are multiple
+\subfile{doc/portfolio-2026-architecture_identity.tex}
+\clearpage
+
+% ------------------------------
+
+\section{Appendix}
+\subfile{doc/portfolio-2026-architecture_key.tex}
+\clearpage
+
+\subsection{Tree}
+\subfile{doc/portfolio-2026-architecture_tree.tex}
+\clearpage
+
+\section{Logs}\label{log}
+
+\subsection{Git}\label{log:git}
+% GET A FUCKING TIME SERIES IN HERE
+\subfile{doc/portfolio-2026-architecture_git.tex}
+\clearpage
+
+%\subsection{Daily}\label{log:daily}
+%\subfile{doc/portfolio-2026-architecture_daily.tex}
+%\clearpage
+
+\subsection{Curriculum Vitae}\label{log:cv}
+\subfile{doc/portfolio-2026-architecture_cv.tex}
+\clearpage
+
+\section{Contact}\label{contact}
+\subfile{doc/portfolio-2026-architecture_contact.tex}
+\clearpage
+
+%\subsection{List of Figures}\label{log:lof}
+%\listoffigures
+\clearpage
+\end{document}
+

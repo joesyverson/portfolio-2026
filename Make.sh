@@ -9,12 +9,13 @@ _back_up_src () {
 
 _compile_typst () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)
-	typst compile -f pdf "$1" src/doc/dst/${_BASENAME}.pdf
+	#typst compile -f pdf "$1" src/doc/dst/${_BASENAME}.pdf
+	typst compile -f pdf "$1" dst/pdf/${_BASENAME}.pdf
 }
 
 _compile_tex () {
 	_BASENAME=$(basename $(echo "$1" | cut -d '/' -f 3) .typ)
-	latexmk -pdf -auxdir=src/doc/build/  -output-directory=src/doc/dst/ "$1" 
+	latexmk -pdf -auxdir=doc/build/  -output-directory=dst/pdf/ "$1" 
 	
 }
 
@@ -89,7 +90,7 @@ _document_git_log () {
 _document_portrait_stitch () {
 	_DOC="$1"
 	_BASENAME=$(basename $_DOC .pdf)
-	_OUTFILE="src/doc/dst/${_BASENAME}_lanscape.pdf"
+	_OUTFILE="dst/pdf/${_BASENAME}_landscape.pdf"
 	pdfjam --nup 2x1 --landscape  --picturecommand '\put(396,0){\line(0,1){620}}' "$_DOC" '{},1-last' -o "$_OUTFILE"
 	echo "INFO: OUTP: $_OUTFILE"
 }

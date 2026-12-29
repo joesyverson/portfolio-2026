@@ -1,0 +1,423 @@
+\documentclass{article}
+
+\title{Tutorial Two}
+\author{Joseph Syverson}
+%\date{\normalsize 10 {\textit Nov} 2026}
+%\date{\normalsize 10 {\textit Nov} 2026}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{forest}
+\usepackage{milestonetimeline}
+\usepackage{chronology}
+\usepackage{chronos}
+\usepackage{venndiagram}
+\usepackage{multirow}
+\usepackage[calc,english,showdow]{datetime2}
+	\DTMsavenow{now}
+	\date{\normalsize{
+		\DTMshortweekdayname{\DTMfetchdow{now}}
+		\number\DTMfetchday{now} \space
+		\DTMshortmonthname{\DTMfetchmonth{now}}
+		\number\DTMfetchyear{now}
+	}}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,margin=2in,heightrounded]{geometry}
+%\usepackage[a4paper,top=1.5in,bottom=1.5in,right=1in,left=1in,heightrounded]{geometry}
+% latin modern extensions, such as old-style numerals
+\usepackage{cfr-lm}
+% demo / tutorial purposes
+\usepackage{blindtext}
+\usepackage{textcase}
+\usepackage{pangram}
+\usepackage{titlesec}
+\usepackage{xcolor}
+	\definecolor{blackgray}{RGB}{47,50,52}
+	\definecolor{blackred}{RGB}{61,32,34}
+	\definecolor{blackblue}{RGB}{26,30,40}
+	\definecolor{blackgreen}{RGB}{48,61,58}
+% may not be truly global. you may need to write custom function
+\color{blackgray}
+\usepackage[colorlinks=true,linkcolor=blackred,urlcolor=blackblue,citecolor=blackgreen]{hyperref}
+% math
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz,pgfplots}
+	\usetikzlibrary{positioning}
+\usepackage{subfiles}
+\usepackage{graphicx,float}
+	%root path of graphics can be secified, but not used in this doc
+	%\graphicspath{{./src}}
+	\graphicspath{{./}}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage[backend=biber]{biblatex}
+	\addbibresource{src/doc/logo.bib}
+\usepackage{listings}
+	\lstset{basicstyle=\ttfamily}
+%footnotes stack instead of hang
+\usepackage[bottom]{footmisc}
+\usepackage{fancyhdr}
+	%\makeatletter
+	%	\let\hdrtitle\@title
+	%\makeatother
+	\fancyhf{}
+	\fancyhead[C]{\textsc{\footnotesize{joseph syverson}}}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0.05pt}
+	\pagestyle{fancy}
+
+% Use roman numberals for headings
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}   
+
+\renewcommand{\baselinestretch}{1.15} %line spacing
+\setlength{\parskip}{0.8em} %size of paragraph spacing
+%{\setlength{\parindent}{0pt} %size of paragraph indentation
+
+% depth of table of contents
+\setcounter{tocdepth}{2}
+
+% make a box in margin for section numbers
+\titlelabel{\makebox[0pt][r]{\thetitle\hspace{1em}}}
+
+
+\begin{document}
+%pagestyle empty after maketitle, if maketitle is used
+\begin{titlepage}
+	\maketitle
+	\thispagestyle{empty}
+\end{titlepage}
+
+%alternative title page
+%\begin{titlepage}
+%  \centering
+%  \Huge My Portfolio\\[1cm]
+%  \LARGE Jane Doe\\[0.5cm]
+%  November 2026
+%\end{titlepage}
+
+% like newpage, but it prevents float carriage to a new page. VERY IMPORTANT
+\clearpage
+\tableofcontents
+\thispagestyle{empty}
+
+\newpage
+%start page count. empty page style must precede every unnumbered page
+\setcounter{page}{1}
+\section{Section One}
+
+\subsection{Text}
+
+Hello, World.\footnote{This is a footnote.} Start a new paragraph by entering a full new line in the markup. This will end the paragraph and cause the next to indent.
+
+\colorbox{yellow}{Auto indent.} \blindtext
+\newline \newline
+\textcolor{red}{This block is part of the previous paragraph, using} \texttt{\string\newline}, thus no indent. Another option for escaping {\LaTeX} functions for print is \lstinline!\newline!. 
+
+Do I need to escape 50\%?
+
+Yes. Apply this to other special charcters.
+
+THIS IS CAPS. AND \MakeTextLowercase{FORCED LOWERCASE}.
+
+Did it work?
+
+\hspace{0.3\textwidth} \textbf{A manual indentation.} \blindtext
+
+\subsection{Math}
+Inline symbolic: $E=mc^2$ \\
+Inline semantic: $\sum F=ma$ \\
+\\
+Multiline: \begin{equation}\label{eq1}
+	2+2=5 
+\end{equation}
+\begin{equation}\label{eq2}
+	2\times2=3
+\end{equation}
+\begin{equation}\label{eq3}
+	\begin{split}
+		2+2=5 \\
+		2\times2=3
+	\end{split}
+\end{equation}
+
+\subsection{Lists}\label{sec-list}
+\begin{enumerate}\label{list-enum}
+	\item One
+	\item Two
+	\item Quotes \label{item-quote}
+	\begin{itemize}
+		\item "Quote test."
+		\item Backtick apostroph
+		\begin{itemize}
+			\item ``Backtick-apostrophe test.''
+			\item `Backtick-apostrophe test.'
+		%\end{itemize} don't know why this is breaking
+	\end{itemize}
+	\item A'postrophe test.
+	\end{itemize}
+\end{enumerate}
+
+\subsection{Labels and References}
+
+Embedded lists are demoed at item \ref{item-quote} in \ref{list-enum} in \ref{sec-list}.
+
+%\newpage
+%purportedly stretches text to the bottom of the page. Not what I'm seeing
+\pagebreak
+\section{Images}
+\subsection{Basic Figures}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=3in]{src/cad-cam/dst/open-tutorial_custom-001.png}
+	\caption{Caption this image}
+	\label{fig:fig1}
+\end{figure}
+
+\newpage
+\subsection{Orientation and Sizing}
+\begin{center}
+	%I DONT TRUST keepaspectratio -- keep it to width
+	\includegraphics[width=2in,height=1in,keepaspectratio]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}
+	% SET TO WIDTH OF TEXT -- COMBINE WITH DECIMAL FRACTION FOR PERCENT OF WIDTH
+	\includegraphics[width=\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}
+	%scale MEANINGLESS FOR SVG
+	\includegraphics[scale=0.1,angle=45]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}
+\end{center}
+
+\newpage
+\subsection{Advance Layout with Tabular}
+% figure with permission to begin laying out here, top, a dedicated float page,or bottom
+\begin{figure}[htpb]
+	\centering
+	% padding. default 6pt and presumably 1
+	\setlength{\tabcolsep}{12pt}
+	\renewcommand{\arraystretch}{9.0}
+	% column 1 left, column 2 center, column 3 right. For each element in the table, one of "clrp" must be declared. Other column specs: l,r,p{width}. "|" adds column lines.
+	\begin{tabular}{l|cr}
+		% in subcaption box, put image 20% width of page	
+		\subcaptionbox{Favicon}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_favicon.png}} &
+		\subcaptionbox{Wordmark}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}} &
+		% notice and "&" replaced with newline "\\"
+		\subcaptionbox{Logo}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_logo.png}} \\
+		%manually add row lines to match column lines
+		\hline
+		\subcaptionbox{Favicon}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_favicon.png}} &
+		\subcaptionbox{Wordmark}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}} &
+		\subcaptionbox{Logo}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_logo.png}}
+
+	\end{tabular}
+	\caption{La Leg Assets}
+\end{figure}
+
+\newpage
+\subsection{Text Wrap}
+\begin{wrapfigure}{r}{2.5in}
+	\footnotesize{\blindtext}
+	\caption{\textit{Yes even the text has captions}}
+\end{wrapfigure}
+\blindtext
+
+\begin{wrapfigure}{r}{2in}
+	\centering
+	\includegraphics[width=1in]{src/vectors/dst/la-leg_favicon.png}
+	\caption{Caption here}
+\end{wrapfigure}
+
+\blindtext
+
+\newpage
+\subsection{Catalogous Alignment}
+\begin{figure}[ht]
+	\centering
+	\subcaptionbox{Favicon}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_favicon.png}} \hfill
+	\subcaptionbox{Logo}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_logo.png}} \hfill
+	\subcaptionbox{Wordmark}{\includegraphics[width=0.25\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}} 
+	\caption{La Leg Assets}
+\end{figure}
+\clearpage
+
+\subsection{Multirow}
+
+
+
+\begin{figure}[htbp]
+  \centering
+  % Left column: Tall image (48% width)
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt} % Anchors top alignment cleanly at the very top edge
+    \centering
+    \includegraphics[width=\linewidth, height=8.4cm, keepaspectratio]{src/dcim/dst/ricoh-1312-pathBrutalis.jpg}
+    \subcaption{Tall elevation or vertical drawing}
+  \end{minipage}% <--- CRITICAL: No blank line and keep '%' here!
+  \hfill%        <--- CRITICAL: Keep '%' here so no extra space wraps!
+  % Right column: Two stacked images (48% width)
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt} % Matches left column top anchor
+    \centering
+    \includegraphics[width=\linewidth, height=4cm, keepaspectratio]{src/dcim/dst/ricoh-1306-rush.jpg}
+    \subcaption{Top detail}
+    
+    \vspace{0.4cm} % Vertical gap between the two stacked images
+    
+    \includegraphics[width=\linewidth, height=4cm, keepaspectratio]{src/raster/dst/ricoh-1308-pipes.jpg}
+    \subcaption{Bottom detail}
+  \end{minipage}
+  \caption{Asymmetric multi-row image grid.}
+\end{figure}
+
+
+\clearpage
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tabular}{cc}
+    % Syntax: \multirow{nrows}[bigstruts]{width}[vmove]{text}
+    % Syntax: \multirow{nrows}{width}[vmove]{text}
+    \multirow{2}{*}[0cm]{\includegraphics[width=0.45\textwidth]{src/dcim/dst/ricoh-1312-pathBrutalis.jpg}} &
+	  \includegraphics[width=0.45\textwidth]{src/dcim/dst/ricoh-1306-rush.jpg} \\
+	  & \includegraphics[width=0.45\textwidth]{src/raster/dst/ricoh-1308-pipes.jpg} \\
+  \end{tabular}
+  \caption{Grid using tabular and multirow.}
+\end{figure}
+
+\clearpage
+
+\section{TikZ-Based Drawing Packages}
+
+\subsection{Chronos}
+
+\begin{chronos}[
+  dates={1960}:{2000},
+  step major year=10,
+  timeline width=\textwidth,
+]
+  \chronosevent{date={1969}, name=Unix}
+  \chronosevent{date={1991}, name=Linux}
+\end{chronos}
+
+\subsection{Chronology}
+\begin{chronology}[5]{1960}{2000}{\textwidth}
+  \eventpoint{1969}{Unix}
+  \eventspan{1991}{1995}{Linux}
+\end{chronology}
+
+\subsection{Milestone}
+\begin{timeline}[width=14, startdate=2025-01-01, enddate=2025-12-31]
+  \milestone[above]{2025-01-15}{Kickoff}
+  \highlightmilestone[below]{2025-12-31}{Complete}
+\end{timeline}
+
+\subsection{Vertical Chronology by Tree}
+
+\begin{forest}
+for tree={grow'=0, parent anchor=east, child anchor=west,
+          edge={thick}, font=\small\ttfamily, l sep=0.5cm}
+[1969: Unix
+  [1971: Unix v1]
+  [1973: Bourne shell]
+]
+[1983: GNU Project
+  [1991: Linux
+    [1999: 2.0 kernel]
+    [2005: Git]
+  ]
+]
+\end{forest}
+
+\subsection{Venn Diagram}
+%\begin{venndiagram3sets}[labelOnlyAB={$A \cap B$},
+%  labelOnlyAC={$A \cap C$},
+%  labelOnlyBC={$B \cap C$},
+%  labelABC={$A \cap B \cap C$},
+%  radius=3cm, overlap=2.5cm]
+%\end{venndiagram3sets}
+\begin{figure}[H]
+\sffamily\footnotesize
+\begin{venndiagram3sets}[radius=2cm, overlap=1.75cm, showframe=false,tikzoptions={thick,fill opacity=0.5,text opacity=1},shade=cyan!75,
+	labelA={},
+	labelB={},
+	labelC={},
+	labelOnlyA={Mind},
+	labelOnlyB={Continuum},
+	labelOnlyC={Life},
+	labelOnlyAB={Brain},
+	labelOnlyAC={Culture},
+	labelOnlyBC={Ecology},
+	labelABC={\textcolor{white}{Economy}}
+	]
+\fillA
+\fillB
+\fillC
+\end{venndiagram3sets}
+\end{figure}
+
+\section{Git Logs}
+
+\ttfamily
+\begin{tabular}{llp{0.65\textwidth}}
+\toprule
+\textbf{Commit} & \textbf{Date} & \textbf{Message} \\
+\midrule
+\texttt{2cd9cda} & 2026-12-21 & \detokenize{PDF stitch function} \\
+\texttt{d9e867e} & 2026-12-21 & \detokenize{Improve Obsidian parser logging, url-to-qr edge case} \\
+\texttt{d98d024} & 2026-12-11 & \detokenize{Improve output logging, Git sync function} \\
+\texttt{44c6db9} & 2026-12-03 & \detokenize{Archive and raster directories} \\
+\texttt{0af306f} & 2026-12-02 & \detokenize{URL to QR funct. Blob directory} \\
+\texttt{b298d3b} & 2026-12-01 & \detokenize{Image processor logging improvements} \\
+\texttt{3a76b9e} & 2026-11-28 & \detokenize{Peripheral function scanner} \\
+\texttt{b78fc80} & 2026-11-27 & \detokenize{Document handling functions} \\
+\texttt{0e6c44d} & 2026-11-27 & \detokenize{Update ignore} \\
+\texttt{176c046} & 2026-11-24 & \detokenize{TeX, Typ shared directory} \\
+\texttt{00aca8e} & 2026-11-23 & \detokenize{Update TeX template} \\
+\texttt{d1ee46e} & 2026-11-21 & \detokenize{CAD to CAM} \\
+\texttt{92df2a6} & 2026-11-20 & \detokenize{Raw processing batch} \\
+\texttt{f51b6bb} & 2026-11-19 & \detokenize{Raw processing singleton} \\
+\texttt{ffa7b9b} & 2026-11-19 & \detokenize{Retract ignore} \\
+\texttt{022010c} & 2026-11-18 & \detokenize{Parametric SCAD solution} \\
+\texttt{7997c5d} & 2026-11-17 & \detokenize{SCAD exports} \\
+\texttt{7481995} & 2026-11-16 & \detokenize{TeX templater} \\
+\texttt{b01ee3d} & 2026-11-13 & \detokenize{Structure and conventions} \\
+\texttt{20d5b2d} & 2026-11-12 & \detokenize{Sync ignore, cache} \\
+\texttt{bccd375} & 2026-11-12 & \detokenize{Back up with source function} \\
+\texttt{208395b} & 2026-11-12 & \detokenize{Restructure, new structure} \\
+\texttt{7d36325} & 2026-11-12 & \detokenize{LaTeX dev} \\
+\texttt{bbb0c79} & 2026-11-08 & \detokenize{Sub distribution for templates} \\
+\texttt{2e8709f} & 2026-11-08 & \detokenize{Source directory and ignore} \\
+\texttt{f49dea4} & 2026-11-08 & \detokenize{LaTeX pipeline} \\
+\texttt{26ed2e7} & 2026-11-06 & \detokenize{Integrate obsidian parser} \\
+\texttt{4b44af9} & 2026-11-06 & \detokenize{PDF complilation structure} \\
+\texttt{91b42a3} & 2026-11-06 & \detokenize{Init} \\
+\bottomrule
+\end{tabular}
+
+\clearpage
+
+\section{Citation}
+
+\subsection{Citing}
+\begin{itemize}
+	\item Useing \texttt{\string\parencite}: \textit{Neoclassical frame} \parencite{frameClassic}
+	% [prenote][postnote]{ref}
+	\item Using \texttt{\string\textcite}: \textcite[\textit{Monsieur D,}][Sudtipos]{monsieurD}
+	% Purported italic citation kearning fix \/
+	\item Using \texttt{\string\footcite}: \textit{Monsieur D}\/\footcite[\textit{Monsieur D}][Sudtipos]{monsieurD}
+	% Better kearning fix
+	\item \colorbox{yellow}{Using \texttt{\string\footfullcite}}: \textit{Monsieur D}\kern0.1em \footfullcite{monsieurD}
+	%\item Using \texttt{\string\footfullcite}: \textit{Monsieur D} \footfullcite{monsieurD}
+\end{itemize}
+
+
+\newpage
+\subsection{Print Bibliography}
+\printbibliography[title={Sources}]
+
+%always use clear page, basically, unless you're cool with your figures floating a w  a   y
+\newpage
+\subfile{src/doc/tutorial-template-subsection}
+\subsection{Pangram Import Test}
+\subfile{src/doc/tutorial-pangram}
+%clear page after subfile
+\clearpage
+\end{document}
+

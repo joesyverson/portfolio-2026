@@ -1,0 +1,403 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+%\textbf{Synopsis:} notes are also generated with further templating indicating sectional headings. Although tags are a useful way of locating documents related to own practice and ideas, tags are sometimes forgotten and the notes lost except by chance of encountering them or recalling what was written and in which note. The $f$ \texttt{obsidian-parser} is intended for many future purposes, but at present serves to find documents where \textit{practice} and \textit{project} sections are populated. The resulting list can then be used to tag these orphan document or narrow the search for recovering a particular thought.
+
+A parser for templated markdown notes used with the \textit{Obsidian} note-taking application. The template allows the parser to find documents where \textit{practice} (log line \texttt{TIPS}, figure right) and \textit{project} (log line \texttt{ART}, figure right) sections are populated. The resulting list can then be used to tag these orphan document or narrow the search for recovering a particular thought.
+
+
+\vspace*{\fill}
+\noindent \textit{Let} \texttt{\textcolor{orange}{D} = directory, \textcolor{orange}{F} = file, \textcolor{orange}{Sx} = section X}:
+\vspace{\baselineskip}
+\begin{figure}[h]
+	\ttfamily\small
+	\begin{tabular}{p{0.5cm}|p{3.5cm}|p{3.5cm}|p{5.5cm}}
+		~ & \textcolor{JungleGreen}{Make.sh} & \textcolor{JungleGreen}{run.sh} & \textcolor{JungleGreen}{parse.py} \\
+		~ &                      &                        & \\
+		1 & working \textcolor{orange}{D} = target \textcolor{orange}{D} &                        & \\
+		2 & list \textcolor{orange}{Fs}              &                        & \\
+		3 & for each \textcolor{orange}{F}, \textcolor{JungleGreen}{run}()    &                        & \\
+		4 &                      & \textcolor{orange}{F} ! tagged ? \textcolor{JungleGreen}{parse}() & \\
+		5 &                      &                        & open \textcolor{orange}{F} \\
+		6 &                      &                        & \textcolor{orange}{F} has \textcolor{orange}{Sa} ? \& \textcolor{orange}{Sa} length > 0 ? \textcolor{orange}{Sa} : null \\
+		7 &                      &                        & \textcolor{orange}{F} has \textcolor{orange}{Sb} ? \& \textcolor{orange}{Sb} length > 0 ? \textcolor{orange}{Sb} : null \\
+		8 &                      &                        & exit \\
+		9 &                      & output ! null ? log  & \\
+		10 &                      & exit                   & \\
+		11 & working \textcolor{orange}{D} = last \textcolor{orange}{D}   &                        & \\
+		12 & exit   &                        & \\
+	\end{tabular}
+	\caption{Pseudo code. Critical functionality acheived \hyperref[log:cv]{Oct 2025}}
+\end{figure}
+\vspace*{\fill}
+
+\clearpage
+
+
+\vspace*{\fill}
+\begin{figure}[h]
+\begin{multicols}{3}
+\begin{minted}[linenos,fontsize=\small,firstline=12,lastline=83]{bash}
+TIPS: Advantage.md
+TIPS: Air.md
+TIPS: Anime.md
+TIPS: Artificial Intelligence.md
+ ART: Art.md
+TIPS: Art.md
+ ART: Balenciaga.md
+TIPS: Bash.md
+TIPS: Beauty Tips.md
+TIPS: Black Dahlia Scene.md
+TIPS: Brand.md
+TIPS: Cacophony.md
+TIPS: Christ.md
+TIPS: Clock.md
+TIPS: Composition.md
+ ART: Conservation.md
+TIPS: Conservation.md
+TIPS: Decomposition.md
+TIPS: Dependency.md
+TIPS: Der Weltkrieg.md
+TIPS: Desire.md
+ ART: Deus.md
+TIPS: Deus.md
+TIPS: Eco.md
+TIPS: Education.md
+TIPS: Entropy.md
+TIPS: Evil.md
+ ART: Femme Fatale.md
+TIPS: Friendship.md
+TIPS: Fuel.md
+ ART: Gain.md
+TIPS: Gate.md
+TIPS: Genre Tropes.md
+ ART: Geometry.md
+TIPS: Geometry.md
+TIPS: Ghost.md
+TIPS: Gnosis.md
+TIPS: Grimoire.md
+TIPS: Gymnastics.md
+ ART: Halloween.md
+TIPS: Halloween.md
+TIPS: Health.md
+TIPS: Helen.md
+ ART: Hemisphere.md
+ ART: Hive.md
+TIPS: Hook.md
+TIPS: Hope.md
+TIPS: Inversion.md
+TIPS: Jewelry.md
+TIPS: Junk.md
+TIPS: Key.md
+ ART: Lattice.md
+TIPS: Machine.md
+ ART: Magicks.md
+TIPS: Mail.md
+TIPS: Medium.md
+TIPS: Mermaid.md
+TIPS: Metric.md
+TIPS: Mind.md
+TIPS: Model.md
+TIPS: Movies.md
+TIPS: Optima.md
+TIPS: Order.md
+ ART: Orpheus.md
+TIPS: Part.md
+TIPS: Pegasus.md
+TIPS: Perspective.md
+TIPS: Picture.md
+TIPS: Pillars of the Week.md
+TIPS: Pizza.md
+TIPS: Polarity.md
+TIPS: Prayer.md
+TIPS: Projection.md
+TIPS: Proportion.md
+TIPS: Proto Indo-European.md
+TIPS: Quill.md
+ ART: Record.md
+TIPS: Rush.md
+TIPS: Sacred Number.md
+TIPS: School.md
+TIPS: Science.md
+TIPS: Secrets.md
+TIPS: Separation.md
+ ART: Shoes.md
+TIPS: Shoes.md
+TIPS: Shopping.md
+ ART: Society.md
+ ART: Sports.md
+TIPS: Stock.md
+TIPS: Stoppage.md
+TIPS: Storage.md
+ ART: Superiority.md
+ ART: Surrender.md
+TIPS: System.md
+TIPS: Teaching.md
+TIPS: Terra.md
+TIPS: Veneer.md
+TIPS: Vision.md
+TIPS: Wheel.md
+TIPS: Woman.md
+TIPS: Work.md
+\end{minted}
+\end{multicols}
+\caption{Slice of logs from \hyperref[log:cv]{Dec 2025} execution, sorted by field two, ascending.}
+\end{figure}
+\vspace*{\fill}
+
+\end{document}
+
+
+%% ----------------------------------
+%\subsubsection{Search}\label{process:documentation:search}
+%\textbf{Synopsis:} notes are also generated with further templating indicating sectional headings. Although tags are a useful way of locating documents related to own practice and ideas, tags are sometimes forgotten and the notes lost except by chance of encountering them or recalling what was written and in which note. The $f$ \texttt{obsidian-parser} is intended for many future purposes, but at present serves to find documents where \textit{practice} and \textit{project} sections are populated. The resulting list can then be used to tag these orphan document or narrow the search for recovering a particular thought.
+%
+%\vspace{\baselineskip}
+%\noindent \textit{Let} \texttt{\textcolor{orange}{D} = directory, \textcolor{orange}{F} = file, \textcolor{orange}{Sx} = section X}:
+%
+%\vspace*{\fill}
+%\begin{figure}[h]
+%	\ttfamily\small
+%	\begin{tabular}{p{0.5cm}|p{3.5cm}|p{3.5cm}|p{5.5cm}}
+%		~ & \textcolor{JungleGreen}{Make.sh} & \textcolor{JungleGreen}{run.sh} & \textcolor{JungleGreen}{parse.py} \\
+%		~ &                      &                        & \\
+%		1 & working \textcolor{orange}{D} = target \textcolor{orange}{D} &                        & \\
+%		2 & list \textcolor{orange}{Fs}              &                        & \\
+%		3 & for each \textcolor{orange}{F}, \textcolor{JungleGreen}{run}()    &                        & \\
+%		4 &                      & \textcolor{orange}{F} ! tagged ? \textcolor{JungleGreen}{parse}() & \\
+%		5 &                      &                        & open \textcolor{orange}{F} \\
+%		6 &                      &                        & \textcolor{orange}{F} has \textcolor{orange}{Sa} ? \& \textcolor{orange}{Sa} length > 0 ? \textcolor{orange}{Sa} : null \\
+%		7 &                      &                        & \textcolor{orange}{F} has \textcolor{orange}{Sb} ? \& \textcolor{orange}{Sb} length > 0 ? \textcolor{orange}{Sb} : null \\
+%		8 &                      &                        & exit \\
+%		9 &                      & output ! null ? log  & \\
+%		10 &                      & exit                   & \\
+%		11 & working \textcolor{orange}{D} = last \textcolor{orange}{D}   &                        & \\
+%		12 & exit   &                        & \\
+%	\end{tabular}
+%	\caption{Pseudo code.}
+%\end{figure}
+%\vspace*{\fill}
+%
+%
+%\clearpage
+%
+%\begin{figure}[h]
+%\begin{multicols}{3}
+%\begin{minted}[linenos,fontsize=\tiny,firstline=12,lastline=83]{bash}
+%TIPS: Advantage.md
+%TIPS: Air.md
+%TIPS: Anime.md
+%TIPS: Artificial Intelligence.md
+% ART: Art.md
+%TIPS: Art.md
+% ART: Balenciaga.md
+%TIPS: Bash.md
+%TIPS: Beauty Tips.md
+%TIPS: Black Dahlia Scene.md
+%TIPS: Brand.md
+%TIPS: Cacophony.md
+%TIPS: Christ.md
+%TIPS: Clock.md
+%TIPS: Composition.md
+% ART: Conservation.md
+%TIPS: Conservation.md
+%TIPS: Decomposition.md
+%TIPS: Dependency.md
+%TIPS: Der Weltkrieg.md
+%TIPS: Desire.md
+% ART: Deus.md
+%TIPS: Deus.md
+%TIPS: Eco.md
+%TIPS: Education.md
+%TIPS: Entropy.md
+%TIPS: Evil.md
+% ART: Femme Fatale.md
+%TIPS: Friendship.md
+%TIPS: Fuel.md
+% ART: Gain.md
+%TIPS: Gate.md
+%TIPS: Genre Tropes.md
+% ART: Geometry.md
+%TIPS: Geometry.md
+%TIPS: Ghost.md
+%TIPS: Gnosis.md
+%TIPS: Grimoire.md
+%TIPS: Gymnastics.md
+% ART: Halloween.md
+%TIPS: Halloween.md
+%TIPS: Health.md
+%TIPS: Helen.md
+% ART: Hemisphere.md
+% ART: Hive.md
+%TIPS: Hook.md
+%TIPS: Hope.md
+%TIPS: Inversion.md
+%TIPS: Jewelry.md
+%TIPS: Junk.md
+%TIPS: Key.md
+% ART: Lattice.md
+%TIPS: Machine.md
+% ART: Magicks.md
+%TIPS: Mail.md
+%TIPS: Medium.md
+%TIPS: Mermaid.md
+%TIPS: Metric.md
+%TIPS: Mind.md
+%TIPS: Model.md
+%TIPS: Movies.md
+%TIPS: Optima.md
+%TIPS: Order.md
+% ART: Orpheus.md
+%TIPS: Part.md
+%TIPS: Pegasus.md
+%TIPS: Perspective.md
+%TIPS: Picture.md
+%TIPS: Pillars of the Week.md
+%TIPS: Pizza.md
+%TIPS: Polarity.md
+%TIPS: Prayer.md
+%TIPS: Projection.md
+%TIPS: Proportion.md
+%TIPS: Proto Indo-European.md
+%TIPS: Quill.md
+% ART: Record.md
+%TIPS: Rush.md
+%TIPS: Sacred Number.md
+%TIPS: School.md
+%TIPS: Science.md
+%TIPS: Secrets.md
+%TIPS: Separation.md
+% ART: Shoes.md
+%TIPS: Shoes.md
+%TIPS: Shopping.md
+% ART: Society.md
+% ART: Sports.md
+%TIPS: Stock.md
+%TIPS: Stoppage.md
+%TIPS: Storage.md
+% ART: Superiority.md
+% ART: Surrender.md
+%TIPS: System.md
+%TIPS: Teaching.md
+%TIPS: Terra.md
+%TIPS: Veneer.md
+%TIPS: Vision.md
+%TIPS: Wheel.md
+%TIPS: Woman.md
+%TIPS: Work.md
+%\end{minted}
+%\end{multicols}
+%\caption{Slice of logs produced sorted by field two, ascending}
+%\end{figure}
+%
+%%\begin{figure}[h]
+%%\begin{multicols}{3}
+%%\begin{minted}[linenos,fontsize=\tiny,firstline=12,lastline=83]{bash}
+%%TIPS: Advantage.md
+%%TIPS: Air.md
+%%TIPS: Anime.md
+%%TIPS: Artificial Intelligence.md
+%% ART: Art.md
+%%TIPS: Art.md
+%% ART: Balenciaga.md
+%%TIPS: Bash.md
+%%TIPS: Beauty Tips.md
+%%TIPS: Black Dahlia Scene.md
+%%TIPS: Brand.md
+%%TIPS: Cacophony.md
+%%TIPS: Christ.md
+%%TIPS: Clock.md
+%%TIPS: Composition.md
+%% ART: Conservation.md
+%%TIPS: Conservation.md
+%%TIPS: Decomposition.md
+%%TIPS: Dependency.md
+%%TIPS: Der Weltkrieg.md
+%%TIPS: Desire.md
+%% ART: Deus.md
+%%TIPS: Deus.md
+%%TIPS: Eco.md
+%%TIPS: Education.md
+%%TIPS: Entropy.md
+%%TIPS: Evil.md
+%% ART: Femme Fatale.md
+%%TIPS: Friendship.md
+%%TIPS: Fuel.md
+%% ART: Gain.md
+%%TIPS: Gate.md
+%%TIPS: Genre Tropes.md
+%% ART: Geometry.md
+%%TIPS: Geometry.md
+%%TIPS: Ghost.md
+%%TIPS: Gnosis.md
+%%TIPS: Grimoire.md
+%%TIPS: Gymnastics.md
+%% ART: Halloween.md
+%%TIPS: Halloween.md
+%%TIPS: Health.md
+%%TIPS: Helen.md
+%% ART: Hemisphere.md
+%% ART: Hive.md
+%%TIPS: Hook.md
+%%TIPS: Hope.md
+%%TIPS: Inversion.md
+%%TIPS: Jewelry.md
+%%TIPS: Junk.md
+%%TIPS: Key.md
+%% ART: Lattice.md
+%%TIPS: Machine.md
+%% ART: Magicks.md
+%%TIPS: Mail.md
+%%TIPS: Medium.md
+%%TIPS: Mermaid.md
+%%TIPS: Metric.md
+%%TIPS: Mind.md
+%%TIPS: Model.md
+%%TIPS: Movies.md
+%%TIPS: Optima.md
+%%TIPS: Order.md
+%% ART: Orpheus.md
+%%TIPS: Part.md
+%%TIPS: Pegasus.md
+%%TIPS: Perspective.md
+%%TIPS: Picture.md
+%%TIPS: Pillars of the Week.md
+%%TIPS: Pizza.md
+%%TIPS: Polarity.md
+%%TIPS: Prayer.md
+%%TIPS: Projection.md
+%%TIPS: Proportion.md
+%%TIPS: Proto Indo-European.md
+%%TIPS: Quill.md
+%% ART: Record.md
+%%TIPS: Rush.md
+%%TIPS: Sacred Number.md
+%%TIPS: School.md
+%%TIPS: Science.md
+%%TIPS: Secrets.md
+%%TIPS: Separation.md
+%% ART: Shoes.md
+%%TIPS: Shoes.md
+%%TIPS: Shopping.md
+%% ART: Society.md
+%% ART: Sports.md
+%%TIPS: Stock.md
+%%TIPS: Stoppage.md
+%%TIPS: Storage.md
+%% ART: Superiority.md
+%% ART: Surrender.md
+%%TIPS: System.md
+%%TIPS: Teaching.md
+%%TIPS: Terra.md
+%%TIPS: Veneer.md
+%%TIPS: Vision.md
+%%TIPS: Wheel.md
+%%TIPS: Woman.md
+%%TIPS: Work.md
+%%\end{minted}
+%%\end{multicols}
+%%\caption{Slice of logs produced sorted by field two, ascending}
+%%\end{figure}
+%
+%
+%\end{document}

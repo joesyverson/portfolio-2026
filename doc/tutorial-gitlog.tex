@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[colorlinks=true, urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\begin{longtable}{@{} l l p{0.65\textwidth} @{}}
+  \toprule
+  \textbf{Commit} & \textbf{Date} & \textbf{Message} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Commit} & \textbf{Date} & \textbf{Message} \\
+  \midrule
+  \endhead
+  \input{gitlog.tex}
+  \bottomrule
+\end{longtable}
+
+\end{document}
+

@@ -1,0 +1,48 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+Branding for fine hosiery retailer.
+
+\newcounter{figfn}
+\setcounter{figfn}{\value{footnote}}
+\vspace*{\fill}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.80\textwidth]{src/vectors/dst/la-leg_business-card-scanned-object.jpg} 
+	%\includegraphics[width=0.90\textwidth]{src/vectors/dst/la-leg_business-card.png} 
+	\caption{Scan of business card sides A and B.\kern0.1em \protect\footnotemark , \hyperref[log:cv]{Summer 2023}}
+\end{figure}
+\vspace*{\fill}
+\stepcounter{figfn}\footnotetext[\value{figfn}]{\fullcite{frameClassic}}
+
+\clearpage
+
+%\newcounter{figfn}
+%\setcounter{figfn}{\value{footnote}}
+\subsection*{\hphantom{X}}
+\begin{figure}[ht]
+	\centering
+	\bfseries
+	%\Large\bfseries
+	\renewcommand{\arraystretch}{5.0}
+	\begin{tabular}{ccc}
+		Preliminaries & Elements\kern0.1em \footnotemark & Outputs \\
+		\subcaptionbox{Garter\kern0.1em \footnotemark}{\includegraphics[width=0.22\textwidth]{src/dcim/la-leg_logo-inspo_small.png}} &
+			\subcaptionbox{Character "L"}{\includegraphics[width=0.22\textwidth]{src/dcim/la-leg_logo_monsieur-L.png}} & 
+			\subcaptionbox{Favicon}{\includegraphics[width=0.22\textwidth]{src/vectors/dst/la-leg_favicon.png}} \\
+
+		\subcaptionbox{Original doodle}{\includegraphics[width=0.22\textwidth]{src/dcim/dst/la-leg_logo-doodle.jpg}} &
+			\subcaptionbox{Character "e"}{\includegraphics[width=0.22\textwidth]{src/dcim/la-leg_logo_monsieur-e.png}} &
+			\subcaptionbox{Wordmark}{\includegraphics[width=0.22\textwidth]{src/vectors/dst/la-leg_wordmark-02_cover-image.png}} \\
+
+		& \subcaptionbox{Character "c"}{\includegraphics[width=0.22\textwidth]{src/dcim/la-leg_logo_monsieur-c.png}} &
+			\subcaptionbox{Logo}{\includegraphics[width=0.22\textwidth]{src/vectors/dst/la-leg_logo.png}} \\
+	\end{tabular}
+	\caption{Progression of \textit{La Leg} asset development, \hyperref[log:cv]{Summer 2023}}
+\end{figure}
+
+\stepcounter{figfn}\footnotetext[\value{figfn}]{\fullcite{monsieurD}}
+\stepcounter{figfn}\footnotetext[\value{figfn}]{\fullcite{garter}}
+
+\end{document}
+

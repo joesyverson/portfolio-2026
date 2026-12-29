@@ -1,0 +1,87 @@
+\documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+Resumption of life drawing beginning \hyperref[log:cv]{Spring 2025} as mixed media became insufficient and \hyperref[process:documentation:router]{digital collage} increased complexity.
+
+Binders contain plastic sleeves with pockets sufficient for dimensions A4, A5, A6, A7. Inserts are appended according to the algorithm \textit{insert A7, insert A6, insert A5, insert A4. Repeat until sleeve count equals three hundred.}
+
+Many titles are assigned to drawings according to the following LLM (Google Gemini) prompt:
+
+\vspace{\baselineskip}
+\begin{lstlisting}[basicstyle=\ttfamily\small,frame=single,breaklines=true,breakatwhitespace=true]
+I'm looking for mythological, legendary, and historical references (Westphalia or earlier). Some later sources, such as Grimm or Anderson may be used. I will send semi-colon separated lists in batches of no greater than nine elements.
+\end{lstlisting}
+\vspace{\baselineskip}
+
+An example prompt:
+
+\vspace{\baselineskip}
+\begin{lstlisting}[basicstyle=\ttfamily\small,frame=single,breaklines=true,breakatwhitespace=true]
+structure on three legs; an evaporating man; viewing device; a man at an intersection or crossing; a collection of measurement devices; a woman who lived on the coast; an affair between a woman of power and a poor or mortal man; an impostor in the world of business; an agent that built mountains or tore them down; 
+\end{lstlisting}
+
+\vspace*{\fill}
+\begin{figure}[h]
+	\centering
+	\renewcommand{\arraystretch}{5.0}
+	\begin{tabular}{cccc}
+		\subcaptionbox{Side elevation}{\includegraphics[width=0.22\textwidth]{src/dcim/drawing-posinym-object_profile-small.jpg}} &
+		\subcaptionbox{Zenith}{\includegraphics[width=0.22\textwidth]{src/dcim/drawing-posinym-object_zenith-small.jpg}} &
+		\multicolumn{2}{c}{\subcaptionbox{Interior}{\includegraphics[width=0.4\textwidth]{src/dcim/drawing-posinym-object_spread-small.jpg}}} \\
+
+		\subcaptionbox{A6 sample sleeve}{\includegraphics[width=0.22\textwidth]{src/dcim/drawing-posinym-object-a6-composite-crop-small.png}} &
+		\subcaptionbox{A5 sample sleeve}{\includegraphics[width=0.22\textwidth]{src/dcim/drawing-posinym-object-a5-crop-small.png}} &
+		\multicolumn{2}{c}{\subcaptionbox{A4 sample sleeve}{\includegraphics[width=0.4\textwidth]{src/dcim/drawing-posinym-object-a4-crop-small.png}}} 
+	\end{tabular}
+	\caption{Object views}
+\end{figure}
+\vspace*{\fill}
+
+
+\clearpage
+
+\begin{figure}[h]
+	\centering
+	\renewcommand{\arraystretch}{5.0}
+	\begin{tabular}{cccc}
+		\multicolumn{2}{c}{\subcaptionbox{Vestibule, A7}{\includegraphics[width=0.40\textwidth]{src/raster/dst/drawing-posinym-drawing-4-vestibule-small.jpg}}} &
+		\subcaptionbox{Sisyphus, A7}{\includegraphics[width=0.19\textwidth]{src/raster/dst/drawing-posinym-drawing-4-sisyphus-small.jpg}} &
+		\subcaptionbox{Nyx, A7}{\includegraphics[width=0.19\textwidth]{src/raster/dst/drawing-posinym-drawing-4-nyx-small.jpg}} \\
+
+		\multicolumn{4}{c}{\subcaptionbox{Phalanx, A6}{\includegraphics[width=0.85\textwidth]{src/raster/dst/drawing-posinym-drawing-1-phalanx-small.jpg}}} \\
+
+		\subcaptionbox{Turandot, A7}{\includegraphics[width=0.19\textwidth]{src/raster/dst/drawing-posinym-drawing-4-turandot-small.jpg}} &
+		\subcaptionbox{Delphic Tripod, A7}{\includegraphics[width=0.19\textwidth]{src/raster/dst/drawing-posinym-drawing-4-dephic-tripod-small.jpg}} &
+		\subcaptionbox{Gerda, A7}{\includegraphics[width=0.16\textwidth]{src/raster/dst/drawing-posinym-drawing-4-gerda-small.jpg}} &
+		\subcaptionbox{Threnys, A6}{\includegraphics[width=0.19\textwidth]{src/raster/dst/drawing-posinym-drawing-1-threnys-small.jpg}} \\
+	\end{tabular}
+	\caption{Pen and pencil on paper}
+\end{figure}
+
+
+\clearpage
+
+\begin{figure}[h]
+	\centering
+	\renewcommand{\arraystretch}{5.0}
+	\begin{tabular}{cc}
+		\subcaptionbox{Mothman, A6}{\includegraphics[width=0.29\textwidth]{src/raster/dst/drawing-posinym-drawing-1-mothman-small.jpg}} & 
+		\subcaptionbox{Clytemnestra, $\frac{1}{2}$ A5}{\includegraphics[width=0.33\textwidth]{src/raster/dst/drawing-posinym-drawing-3-clytemnestra-small.jpg}} \\ 
+		\multicolumn{2}{c}{\subcaptionbox{Appian Way, $\frac{1}{2}$ A5}{\includegraphics[width=0.65\textwidth]{src/raster/dst/drawing-posinym-drawing-3-appian-way-small.jpg}}}
+	\end{tabular}
+	\caption{Pen and pencil on paper}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[h]
+	\centering
+	\renewcommand{\arraystretch}{5.0}
+	\begin{tabular}{c}
+		\subcaptionbox{[Untitled], A5}{\includegraphics[width=0.77\textwidth]{src/raster/dst/drawing-posinym-drawing-3-untitled-small.jpg}}
+	\end{tabular}
+	\caption{Pen, pencil, acrylic gouache on paper}
+\end{figure}
+
+\end{document}
+

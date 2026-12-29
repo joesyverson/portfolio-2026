@@ -1,0 +1,85 @@
+\documentclass[src/tex/portfolio-2026-architecture.tex]{subfiles}
+\begin{document}
+
+%\begin{itemize}
+%	\item Internal links are \textit{red} text. For example, the \hyperref[toc]{Contents} at the bottom of each page will return you to the table of contents.
+%	\item External links are \textit{blue} text. For example, \href{https://fonts.google.com/specimen/Monsieur+La+Doulaise}{open source design assets} used for work herein.
+%	\item Words in \texttt{teletype} face, ending in a slash (\texttt{/}) indicate directories ("folders"). For example, \texttt{src/}.
+%	\item Words in \texttt{teletype} face, begining with ($f$) indicate functions.
+%	\item Files and other code also appear in \texttt{teletype} face. Files  are normally assigned an extension (EG \texttt{.txt, .sh, .jpeg}, although some files, of necessity, have no extension (EG, \texttt{Makefile}.
+%	\item This portfolio was produced using almost entirely open source software, exceptions including file formats, such as Canon's CR3 raw image format. 
+%\end{itemize}
+
+\subsection{Global Key}
+%\vspace*{\fill}
+\begin{figure}[h]
+	%\centering
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{p{5cm}l}
+		\textbf{Styling} & \textbf{Description} \\
+		\midrule
+		\href{https://example.com/}{example.com} & External link \\
+		\hyperref[toc]{Table of Contents} & Internal link \\
+		\texttt{make} & ASCII text for terminal inputs \\
+		\texttt{src/} & Directory or "folder" \\
+		\texttt{Make.sh} & File. Some files will not have extensions \\
+		$f$ \texttt{compile-tex} & Function \\
+	\end{tabular}
+	\caption{This styling key applies to the entire document. Local keys have priority in conflicts. Natural language may be used in place of these conventions}
+\end{figure}
+%\vspace*{\fill}
+
+\subsection{Pseudocode Symbols}
+\begin{figure}[h]
+	%\centering
+	\setlength{\tabcolsep}{12pt}
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{p{2cm}p{7cm}r}
+		\textbf{Symbol} & \textbf{Usage} & \textbf{Section} \\
+		\midrule
+		\texttt{->} & Linux file system object, link. & \ref{reproduction:plan} \\
+		\texttt{x ? y : z} & Conditioned disjuntion. Statement ``If $x$, then return $y$, or else return $z$'' & \ref{process:documentation:search} \\
+		\texttt{!} & Negation. Logical operator "not". & \ref{process:documentation:search} \\
+		\texttt{\&} & Conjunction. Logical operator "and". & \ref{process:documentation:search} \\
+		\texttt{invocable()} & Invocation. Execute the preceeding (command, function, script, program, etc). & \ref{process:documentation:search} \\
+	\end{tabular}
+	\caption{Common symbols used for pseudo code may overlap with code samples or repository links.}
+\end{figure}
+
+\clearpage
+
+\subsection{Platform Dependencies}
+% consider adding external link
+%\vspace*{\fill}
+\begin{figure}[h]
+	%\texttt
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{lll}
+		\textbf{Name} &  \textbf{Description} &  \textbf{Section} \\
+		\midrule
+		\texttt{biber} & Bibliography utilities & \ref{history:brand}  \\
+		\texttt{f3d} & STL viewer & \ref{reproduction:compiler:model} \\
+		\texttt{ffmpeg} & Audio-visual utilities & \\
+		\texttt{freecad} &  Object-oriented CAD as code library and CLI & \\
+		\texttt{gimp} & Graphical raster manipulation console & \ref{history:photo:instant} \\
+		\texttt{imagemagick} & Image manipulation library & \ref{history:photo} \\
+		\texttt{inkscape} & Graphical manipulation console & \ref{history:brand} \\
+		\texttt{Jinja2} & Python templating library & \ref{reproduction:compliler:text} \\
+		\texttt{jupyter-notebook} &  Interactive  / computational notebook & \\
+		\texttt{markdown-to-data} & Markdown library for Python & \ref{process:documentation:search} \\
+		\texttt{obsidian} & Notetaking application & \ref{process:documentation:router} \\
+		\texttt{openscad} & Functional CAD as code library & \ref{reproduction:compiler:model} \\
+		\texttt{prusa-slicer} & STL / STEP to GCode converter & \ref{reproduction:compiler:model} \\
+		\texttt{pycam} & Python computer-aided manufacturing library & \\
+		\texttt{python-virtualenv} & Local Python installation managment & \ref{process:documentation:router} \\
+		\texttt{qrencode} & Text to QR image converter & \ref{contact} \\
+		\texttt{rawtherapee} & Raw image file manipulation console  & \ref{reproduction:processor:suite}, \ref{reproduction:processor:batch}\\
+		\texttt{sagemath} & Computer algebra system & \\
+		\texttt{simple-scan} & Graphical scanner operation console & \ref{process:drawing} \\
+		\texttt{texlive} & \LaTeX\ document compiler and package library & \ref{title} \\
+		\texttt{typst} & Typst document compiler & \\
+	\end{tabular}
+	\caption{Software dependencies and a sections where their usage may be emphasized. Empty rows in the Section column are anticipated dependencies for features as yet unrealized of 21 December 2026.}
+\end{figure}
+\end{document}
+
