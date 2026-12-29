@@ -6,6 +6,7 @@ gimp
 imagemagick
 inkscape
 jupyter-notebook
+kcolorchooser
 obsidian
 openscad
 prusa-slicer
