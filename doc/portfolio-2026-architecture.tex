@@ -119,23 +119,22 @@
 \clearpage
 \endgroup
 
+\newcounter{figfn}
 \section[Introduction]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_personal-statement.tex}{Introduction}}
 \subfile{doc/portfolio-2026-architecture_personal-statement.tex}
 %\clearpage
 
 % ------------------------------
 
-\section{Reproduction}
+\section{Reproduction}\label{reproduction}
 
-\subsection[Menu]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_menu.tex}{Menu}}\label{reproduction:menu}
-\subfile{doc/portfolio-2026-architecture_menu.tex}
-\clearpage
+%\subsection[Menu]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_menu.tex}{Menu}}\label{reproduction:menu}
+%\subfile{doc/portfolio-2026-architecture_menu.tex}
+%\clearpage
 
-\subsection[Data Flow Plan]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_plan.tex}{Data Flow Plan}}\label{reproduction:plan}
+\subsection[Menu]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_plan.tex}{Data Flow Plan}}\label{reproduction:plan}
 \subfile{doc/portfolio-2026-architecture_plan.tex}
 \clearpage
-
-
 
 \subsection{Processor}\label{reproduction:processor}
 \subsubsection[Proof Suite]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/doc/portfolio-2026-architecture_processor-suite.tex}{Proof Suite}}\label{reproduction:processor:suite}
@@ -232,25 +231,34 @@
 %\subfile{doc/portfolio-2026-architecture_publications.tex}
 %\clearpage
 
-\subsection[Identity]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_identity.tex}{Identity}}\label{history:brand}
+\subsection[Identity]{Identity}\label{history:brand} %{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_identity.tex}{Identity}}\label{history:brand}
 % switch for real card scans -- BEWARE -- there are multiple
+Design using vector drawing tool, \hyperref[appendix:deps]{Inkscape}.
+\subsubsection[Prayer Card]{Prayer Card}\label{history:brand:stjoe}
+\subfile{doc/portfolio-2026-architecture_identity-2.tex}
+\clearpage
+\subsubsection[Business Card]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_identity.tex}{Business Card}}\label{history:brand:laleg}
 \subfile{doc/portfolio-2026-architecture_identity.tex}
 \clearpage
 
 % ------------------------------
 
-\section[Appendix]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_key.tex}{Appendix}}
+\section[Appendix]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_key.tex}{Appendix}}\label{appendix}
 \subfile{doc/portfolio-2026-architecture_key.tex}
 \clearpage
+\subsection{Platform Dependencies}\label{appendix:deps}
+\subfile{doc/portfolio-2026-architecture_dependencies.tex}
+\subsection{Attribution and Artificial Intelligence}\label{appendix:attribution}
+\subfile{doc/portfolio-2026-architecture_attribution.tex}
 
-\subsection[Tree]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_tree.tex}{Tree}}
+\subsection[Tree]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_tree.tex}{Tree}}\label{appendix:tree}
 \subfile{doc/portfolio-2026-architecture_tree.tex}
 \clearpage
 
 \section{Logs}\label{log}
 
 \subsection[Git]{\href{https://github.com/joesyverson/portfolio-2026/blob/main/doc/portfolio-2026-architecture_git.tex}{Git}}\label{log:git}
-% GET A FUCKING TIME SERIES IN HERE
+% GET A TIME SERIES IN HERE
 \subfile{doc/portfolio-2026-architecture_git.tex}
 \clearpage
 

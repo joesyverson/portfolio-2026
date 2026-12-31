@@ -17,7 +17,9 @@
 
 \vspace*{\fill}
 \begin{figure}[h]
-\begin{lstlisting}[numbers=left,basicstyle=\ttfamily\small,frame=single]
+%\begin{lstlisting}[numbers=left,basicstyle=\ttfamily\small,frame=single]
+%\begin{minted}[linenos,fontsize=\small,firstline=12,lastline=83]{bash}
+\begin{minted}[linenos,frame=single,framesep=10pt]{bash}
 // BODY
 
 view = is_undef(view) ? "3d" : view;
@@ -44,7 +46,8 @@ if (mode == "3d") {
     // finish projection logic!
     projection(cut = false) rotate([90, 0, 0]) stairway(start,step,end);
 }
-\end{lstlisting}
+%\end{lstlisting}
+\end{minted}
 \caption{A parametrically modulated loop generates the form}
 \end{figure}
 \vspace*{\fill}
@@ -112,20 +115,20 @@ if (mode == "3d") {
 \end{figure}
 \vspace*{\fill}
 
-
 \clearpage
 
-\begin{figure}[p]
+\vspace*{\fill}
+\begin{figure}[h]
 %	\centering
 	\subcaptionbox{End loop at 5 steps}{\includegraphics[width=0.1\textwidth]{src/cad-cam/dst/exp-01-staircase_custom-right-end5.png}} \hfill
 	\subcaptionbox{End loop at 10 steps}{\includegraphics[width=0.2\textwidth]{src/cad-cam/dst/exp-01-staircase_custom-right-end10.png}} \hfill
 	\subcaptionbox{End loop at 25 steps}{\includegraphics[width=0.5\textwidth]{src/cad-cam/dst/exp-01-staircase_custom-right-end25.png}} \hfill
 	\caption{Parametric shifts. \hyperref[log:cv]{Nov 2025}}
 \end{figure}
+\vspace*{\fill}
 
-\clearpage
-
-\begin{figure}[p]
+\vspace*{\fill}
+\begin{figure}[h]
 	\ttfamily
 	exp-01-staircase.cnf~
 	\begin{tabular}{|p{3cm}|p{3cm}|p{3cm}}
@@ -136,8 +139,11 @@ if (mode == "3d") {
 		   &            &           \\
 	 (a)       & (b)        & (c) 
 	\end{tabular}
-	\caption{Configuration file variations respective to figure left}
+	\caption{Configuration file variations respective to figure above}
 \end{figure}
+\vspace*{\fill}
+
+
 
 
 \end{document}

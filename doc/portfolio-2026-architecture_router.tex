@@ -2,9 +2,10 @@
 \begin{document}
 
 %\textbf{Synopsis:} every note is generated with a template containing fields that prompt for relationships with other notes. These fields are informed by category systems designed by various metaphysicians over the millennia, but do not map to any one school. 
-Manner of notetaking since late \hyperref[log:cv]{2025}.
+Manner of notetaking since late \hyperref[log:cv]{2025}. Leveraging markdown \textit{frontmatter} and the \hyperref[appendix:deps]{Obsidian} notetaking application's \textit{wikilink} functionality, notes are connected through a template specification of static relations.
 
-\vspace*{\fill}
+\vspace{\baselineskip}
+\setcounter{figfn}{\value{footnote}}
 \begin{figure}[h]
 	\centering
 	\setlength{\tabcolsep}{1cm}
@@ -15,7 +16,7 @@ Manner of notetaking since late \hyperref[log:cv]{2025}.
 		\midrule
 		Aggregates & Individuals & \\
 		\midrule
-		Parts & Wholes & Fabric \\
+		Parts & Wholes & Fabric\kern0.1em \protect\footnotemark\ \\
 		\midrule
 		Classes & Instances & Analogs \\
 		\midrule
@@ -23,14 +24,16 @@ Manner of notetaking since late \hyperref[log:cv]{2025}.
 		\midrule
 		Phases & Processes & Purposes \\
 		\midrule
-		Synonyms & Wordparts & Polysyllables  \\
+		Synonyms & Wordparts & Polysyllables\kern0.1em \protect\footnotemark\  \\
 		\midrule
 		Allusions & Symbols & \\
 	\end{tabular}
 	\caption{Hyperlink fields for Obsidian notepad}
 \end{figure}
-\vspace*{\fill}
+\stepcounter{figfn}\footnotetext[\value{figfn}]{Private term for the Cartesian, as opposed to Aristotelian, notion of substance.}
+\stepcounter{figfn}\footnotetext[\value{figfn}]{Compound words, phrases and collocations, and sentences.}
 
+\vspace{\baselineskip}
 \noindent The result is a kind of metaphysical geography represented at figure right.
 
 \clearpage

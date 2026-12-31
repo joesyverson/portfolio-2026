@@ -1,7 +1,7 @@
 \documentclass[src/doc/portfolio-2026-architecture.tex]{subfiles}
 \begin{document}
 
-\noindent Using the Python templater "Jinja", the rendering functions generate viable \TeX\ documents from which the compiler functions generate a PDF document. 
+\noindent Using the \hyperref[appendix:deps]{Python} templater "Jinja", the rendering functions generate viable \TeX\ documents from which the compiler functions generate a PDF document. 
 
 \vspace{\baselineskip}
 \begin{figure}[h]
@@ -88,7 +88,8 @@
 \clearpage
 
 \begin{figure}[h]
-\begin{lstlisting}[basicstyle=\ttfamily\tiny, frame=single]
+%\begin{lstlisting}[basicstyle=\ttfamily\tiny, frame=single]
+\begin{minted}[linenos,frame=single,fontsize=\tiny,framesep=10pt]{latex}
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[every node/.style={font=\ttfamily\small}]
@@ -137,7 +138,8 @@
 %\newline
 	\caption{Pipeline. Two inputs, one function, two dependencies, nine primary outputs (STL, PNG), one secondary output (G-code).}
 \end{figure}
-\end{lstlisting}
+\end{minted}
+%\end{lstlisting}
 \caption{Sample \TeX\ code for \hyperref[model:diagram]{figure} in upcoming section. \hyperref[log:cv]{Nov 2026}}
 \begin{center}
 	\includegraphics[width=0.45\textwidth]{src/dcim/dst/portfolio-2026-architecture_model-pipeline_p2-2.png}
