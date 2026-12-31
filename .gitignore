@@ -18,10 +18,12 @@ src/blob/**
 
 src/cad-cam/**
 !src/cad-cam/**/
+!src/cad-cam/cnf/*
 !src/cad-cam/**/.gitkeep
 
 src/dcim/**
 !src/dcim/**/
+!src/dcim/cnf/*
 !src/dcim/**/.gitkeep
 
 doc/build/
