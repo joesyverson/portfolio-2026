@@ -267,9 +267,33 @@ _render_template_tex_subfile () {
 	_render_template "$_TMPL $_RENDER $_DATA"
 }
 
-_url_to_qr () {
+_stats () {
+	_FILES_ROOT=$(find . -maxdepth 1 -type f | wc -l)
+	#_FILES_UTIL_OBSIDIAN_PARSER=$(find . -maxdepth 1 -type f | wc -l)
+	echo "INFO: ROOT FILES: $_FILES_ROOT"
+}
+
+_qr_from_url () {
 	_URL="$1"
 	_SANSAN="$( echo $1 | sed 's+https://++g; s+http://++g; s/www\.//g; s|[/?:@&=+#%]|-|g; s/^-+//g; s/-$//g' | tr '.' '-')"
+	_OUTFILE="src/blob/dst/${_SANSAN}.png"
+	printf "$_URL\n" > src/blob/${_SANSAN}.txt
+	qrencode -o $_OUTFILE $1
+	echo "INFO: OUTP: src/blob/dst/${_SANSAN}.png"
+}
+
+_qr_from_email () {
+	_URL="$1"
+	_SANSAN="$( echo $1 | sed 's+mailto:++g; s|[/?:@&=+#%]|-|g; s/^-+//g; s/-$//g' | tr '.' '-')"
+	_OUTFILE="src/blob/dst/${_SANSAN}.png"
+	printf "$_URL\n" > src/blob/${_SANSAN}.txt
+	qrencode -o $_OUTFILE $1
+	echo "INFO: OUTP: src/blob/dst/${_SANSAN}.png"
+}
+
+_qr_from_tele () {
+	_URL="$1"
+	_SANSAN="$( echo $1 | sed 's/tel://g; s|[/?:@&=+#%]|-|g; s/^-+//g; s/-$//g; s/--/-/g; s/^-//g' | tr '.' '-')"
 	_OUTFILE="src/blob/dst/${_SANSAN}.png"
 	printf "$_URL\n" > src/blob/${_SANSAN}.txt
 	qrencode -o $_OUTFILE $1

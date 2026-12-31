@@ -68,7 +68,10 @@ help:
 	@echo "   render-template S=source/template T=target/output/file D='Text data to render'    Interpolate text data into template"
 	@echo "   render-template-tex T=target/output/file dc=documentClass tt=title                Interpolate variable props into new TeX"
 	@echo "   render-template-tex-subfile T=target/output/file D='Parent TeX document path'     Interpolate main TeX document path into subfile"
-	@echo "   url-to-qr T=url                                                                   Create QR image PNG"
+	@echo "   qr-from-email T=mailto:email                                                      Create QR PNG from email address"
+	@echo "   qr-from-url T=tel:+NNNNNNNN                                                       Create QR PNG from tele no"
+	@echo "   qr-from-url T=https://domain                                                      Create QR PNG URL"
+	@echo "   stats                                                                             Numbers tracking the size of this thing (WIP)"
 	@echo ""
 	@echo " EXAMPLES"
 	@echo "   make compile-scad-3d T=src/cad/exp-01-staircase.scad D=src/cad/cnf/exp-01-staircase.cnf"
@@ -128,6 +131,15 @@ render-template-tex:
 render-template-tex-subfile:
 	./Make.sh _render_template_tex_subfile "$(T)" "$(D)"
 
-url-to-qr:
-	./Make.sh _url_to_qr "$(T)"
+stats:
+	./Make.sh _stats
+
+qr-from-email:
+	./Make.sh _qr_from_email "$(T)"
+
+qr-from-url:
+	./Make.sh _qr_from_url "$(T)"
+
+qr-from-tele:
+	./Make.sh _qr_from_tele "$(T)"
 
