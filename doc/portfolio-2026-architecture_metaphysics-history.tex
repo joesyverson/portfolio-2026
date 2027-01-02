@@ -38,25 +38,107 @@ The practice metaphysical diagramming from this time decomposed into early \hype
 \vspace*{\fill}
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=.50\textwidth]{src/dcim/dst/sketchbook-metaphysics-large-06_p75.jpg} \\
-	\caption{Forms in epic poetry \hyperref[log:cv]{c2023}. $7\frac{1}{2}*9\frac{3}{4}$in}
+	\renewcommand{\arraystretch}{7.0}
+	\begin{tabular}{ccc}
+		\subcaptionbox{Pyramid of practice}{\includegraphics[width=.1875\textwidth]{src/dcim/dst/sketchbook-metaphysics-9.jpg}} &
+		\subcaptionbox{Forms in epic poetry \hyperref[log:cv]{c2023}. $7\frac{1}{2}*9\frac{3}{4}$in}{\includegraphics[width=.45\textwidth]{src/dcim/dst/sketchbook-metaphysics-large-06_p75.jpg}} &
+		\subcaptionbox{The agglomeration of accidents}{\includegraphics[width=.1875\textwidth]{src/dcim/dst/sketchbook-metaphysics-3.jpg}} \\
+	\end{tabular}
 \end{figure}
 \vspace*{\fill}
 
-\begin{figure}[h]
+\clearpage
+
+%\vspace*{\fill}
+\begin{figure}[h]\hspace{-1.5cm}
+\centering
+\begin{minipage}[t]{0.30\textwidth}
+	% flush to minipage top
+	\vspace{0pt} 
 	\centering
-	\renewcommand{\arraystretch}{7.0}
-	\begin{tabular}{ccc}
-		\subcaptionbox{The agglomeration of accidents}{\includegraphics[width=.15\textwidth]{src/dcim/dst/sketchbook-metaphysics-3.jpg}} &
-			\subcaptionbox{Causal schema as early models of computing}{\includegraphics[width=.15\textwidth]{src/dcim/dst/sketchbook-metaphysics-5.jpg}} &
-			\subcaptionbox{Pyramid of practice}{\includegraphics[width=.15\textwidth]{src/dcim/dst/sketchbook-metaphysics-9.jpg}} \\
-		\multicolumn{3}{c}{\subcaptionbox{Knowledge and history}{\includegraphics[width=.50\textwidth]{src/dcim/dst/sketchbook-metaphysics-1-crop_p75.jpg}}} \\
-		\multicolumn{3}{c}{\subcaptionbox{Organism, mechanism}{\includegraphics[width=.50\textwidth]{src/dcim/dst/sketchbook-metaphysics-7.jpg}}} \\
-	\end{tabular}
-	\caption{Tiles a,b,c,e: $11\frac{1}{4}*3\frac{9}{16}$in. Tile d: $7\frac{1}{2}*9\frac{3}{4}$in. \hyperref[log:cv]{c2023}}
+	\includegraphics[height=9.9cm, keepaspectratio]{src/dcim/dst/sketchbook-metaphysics-5.jpg}
+	\subcaption{Causal schema as early \newline models of computing.\newline $11\frac{1}{4}*3\frac{9}{16}$in}
+% lateral presentation depends on the % below
+\end{minipage}% 
+% FILL LINE FOR EXTREMELY FRAGILE SETUP!!!!!!!!!!!!!!!!no blank line between the two pages
+\begin{minipage}[t]{0.48\textwidth}
+	\vspace{0pt} 
+	\centering
+	\includegraphics[height=6.5cm, keepaspectratio]{src/dcim/dst/sketchbook-metaphysics-1-crop_p75.jpg}
+	\subcaption{Knowledge and history. $7\frac{1}{2}*9\frac{3}{4}$in}
+	\vspace{0.35cm} 
+	\includegraphics[height=2.5cm, keepaspectratio]{src/dcim/dst/sketchbook-metaphysics-7.jpg}
+	\subcaption{Organism, mechanism. $11\frac{1}{4}*3\frac{9}{16}$in}
+\end{minipage}
+\caption{\hyperref[log:cv]{Winter 2022..2023}}
+\end{figure}
+%\vspace*{\fill}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\ttfamily\footnotesize}]
+	\matrix (m) [matrix of nodes, row sep=5pt, column sep=15pt, nodes={anchor=west, inner sep=2pt}] {
+	  &        &         &         &        &        &    \\
+	~ & worker & job-1   &         &      &        &    \\
+	  &        &         &         &        &        &    \\
+	~ &        &         &         &        &        &    \\
+	  &        & auto-1  & job-2   &        &        &    \\
+	  &        &         &         &        &        &    \\
+	  &        &         &         &        &        &    \\
+	  &        &         & auto-2  & job-3  &        &    \\
+	  &        &         &         &        &        &    \\
+	  &        &         &         &        &        &    \\
+	  &        &         &         & auto-3 & job-4  &    \\
+	  &        &         &         &        &        &    \\
+	  &        &         &         &        &        &    \\
+        ~ &        &         &         &        & auto-4 &    \\
+	~ &        &         & ~        &       & ~      & ~   \\
+        ~ &        &         & ~       &        & ~      &    \\
+        ~ &        &         & ~        &        & ~      &    \\
+	~ &        & \textcolor{orange}{crash}   &         & \textcolor{orange}{scale} & & \\
+	};
+
+	% color relaions
+	\draw[->][JungleGreen] (m-4-1) to[out=270, looseness=-0.5, in=180] node[below, sloped] {STACK SIZE} (m-16-6);
+	\draw[-][orange] (m-15-1) to[out=0, looseness=-0.5, in=180] node[below, sloped] {STACK LIMIT} (m-15-7);
+	\draw[->][orange] (m-16-4) to[out=270, looseness=0.5, in=90] (m-18-3);
+	\draw[->][orange] (m-16-4) to[out=270, looseness=0.5, in=90] (m-18-5);
+	% worker relations
+	\draw[->] (m-2-2) to[out=0, in=180] (m-2-3);
+	\draw[->] (m-2-2) to[out=90, out distance=1cm, out looseness=-1.25, in looseness=2, in=90] (m-5-4);
+	\draw[->] (m-2-2) to[out=90, out distance=1.1cm, out looseness=-1.25, in looseness=2, in=90] (m-8-5);
+	\draw[->] (m-2-2) to[out=90, out distance=1.2cm, out looseness=-1.25, in looseness=2, in=90] (m-11-6);
+	% auto relations orig job
+	\draw[->] (m-5-3) to[out=90, in=270] (m-2-3);
+	\draw[->] (m-8-4) to[out=90, in=270] (m-5-4);
+	\draw[->] (m-11-5) to[out=90, in=270] (m-8-5);
+	\draw[->] (m-14-6) to[out=90, in=270] (m-11-6);
+	% auto relations new job
+	\draw[->] (m-5-3) to[out=270, in=180] (m-5-4) ;
+	\draw[->] (m-8-4) to[out=270, in=180] (m-8-5) ;
+	\draw[->] (m-11-5) to[out=270, in=180] (m-11-6);
+
+\end{tikzpicture}
+	\caption{Recursive complication from automation. The feedback of majority automation of job 1 is mainenance of automation 1, which is job 2, which requires more maintenance and more automation, and so on until a system crash or work is scaled. From sketch made during meeting, Summer \hyperref[log:cv]{2026}}
 \end{figure}
 
-\clearpage
+%\begin{figure}[h]
+%	\centering
+%	\renewcommand{\arraystretch}{7.0}
+%	\begin{tabular}{ccc}
+%			%\subcaptionbox{Causal schema as early models of computing}{\includegraphics[width=.15\textwidth]{src/dcim/dst/sketchbook-metaphysics-5.jpg}} &
+%		\multicolumn{3}{c}{\subcaptionbox{Knowledge and history}{\includegraphics[width=.50\textwidth]{src/dcim/dst/sketchbook-metaphysics-1-crop_p75.jpg}}} \\
+%		\multicolumn{3}{c}{\subcaptionbox{Organism, mechanism}{\includegraphics[width=.50\textwidth]{src/dcim/dst/sketchbook-metaphysics-7.jpg}}} \\
+%	\end{tabular}
+%	\caption{Tiles a,b,c,e: $11\frac{1}{4}*3\frac{9}{16}$in. Tile d: $7\frac{1}{2}*9\frac{3}{4}$in. \hyperref[log:cv]{c2023}}
+%\end{figure}
+
+
+
+
+
+
 
 % <-->
 %src/dcim/dst/sketchbook-metaphysics-large-11_p75.jpg
